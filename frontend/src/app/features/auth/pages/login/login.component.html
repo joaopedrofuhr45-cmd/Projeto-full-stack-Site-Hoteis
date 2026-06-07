@@ -1,0 +1,39 @@
+<div class="auth-card">
+  <p class="section-label">Entrar</p>
+  <h2>Acesse sua conta</h2>
+  <p class="support">Use o login demo ou cadastre um novo usuario para testar o fluxo.</p>
+
+  <form (ngSubmit)="entrar()">
+    <label>
+      Email
+      <input
+        type="email"
+        name="email"
+        [ngModel]="email()"
+        (ngModelChange)="email.set($event)"
+        placeholder="seu@email.com"
+        required
+      />
+    </label>
+
+    <label>
+      Senha
+      <input
+        type="password"
+        name="senha"
+        [ngModel]="senha()"
+        (ngModelChange)="senha.set($event)"
+        placeholder="Digite sua senha"
+        required
+      />
+    </label>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <app-button type="submit">Entrar no painel</app-button>
+  </form>
+
+  <a routerLink="/cadastro">Criar uma conta</a>
+</div>

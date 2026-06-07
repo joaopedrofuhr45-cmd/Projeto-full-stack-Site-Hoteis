@@ -1,0 +1,36 @@
+<main class="dashboard">
+  <header>
+    <div>
+      <p>Painel</p>
+      <h1>Bem-vindo, {{ session()?.usuario?.nome }}</h1>
+    </div>
+
+    <app-button variant="secondary" (click)="sair()">Sair</app-button>
+  </header>
+
+  @if (loading()) {
+    <section class="empty-state">
+      <strong>Carregando dados da API...</strong>
+      <p>O dashboard esta buscando banners, hoteis e passagens no backend.</p>
+    </section>
+  } @else if (cards().length === 0) {
+    <section class="empty-state">
+      <strong>Nenhum dado encontrado</strong>
+      <p>Rode o seed e deixe o backend ligado para preencher os cards.</p>
+    </section>
+  } @else {
+    <section class="grid">
+      @for (card of cards(); track card.tag + card.title) {
+        <article>
+          <img [src]="card.image" [alt]="card.title" />
+          <div>
+            <span>{{ card.tag }}</span>
+            <strong>{{ card.title }}</strong>
+            <p>{{ card.description }}</p>
+            <small>{{ card.meta }}</small>
+          </div>
+        </article>
+      }
+    </section>
+  }
+</main>

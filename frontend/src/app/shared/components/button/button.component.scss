@@ -1,0 +1,30 @@
+button {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  background: #0d6b5f;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 800;
+  letter-spacing: 0;
+  padding: 0 18px;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 14px 26px rgba(13, 107, 95, 0.22);
+}
+
+button:hover {
+  background: #09574d;
+  transform: translateY(-1px);
+}
+
+button.secondary {
+  background: #ffffff;
+  color: #18312d;
+  border: 1px solid #cad8d2;
+  box-shadow: none;
+}
+
+button.secondary:hover {
+  background: #f5faf7;
+}
