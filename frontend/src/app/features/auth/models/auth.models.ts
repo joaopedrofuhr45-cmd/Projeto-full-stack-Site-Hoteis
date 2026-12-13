@@ -10,11 +10,15 @@ export interface RegisterRequest {
 }
 
 export interface AuthUser {
+  id: number;
   nome: string;
+  nomeFormatado: string;
   email: string;
+  diasCadastrado?: number;
+  criadoEm?: string;
 }
 
-export interface AuthSession {
-  token: string;
+// A resposta de login/cadastro não traz token: ele vai no cookie httpOnly.
+export interface AuthResponse {
   usuario: AuthUser;
 }

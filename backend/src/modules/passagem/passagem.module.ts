@@ -1,11 +1,13 @@
 import { Module } from '@nestjs/common';
 import { PassagemController } from './passagem.controller';
-import { PassagemRepository } from './infrastructure/passagem.repository';
-import { PASSAGEM_REPOSITORY } from './domain/passagem.repository.interface';
+import { PassagemService } from './passagem.service';
+import { PassagemRepository } from './repositories/passagem.repository';
+import { PASSAGEM_REPOSITORY } from './repositories/passagem.repository.interface';
 
 @Module({
   controllers: [PassagemController],
   providers: [
+    PassagemService,
     { provide: PASSAGEM_REPOSITORY, useClass: PassagemRepository },
   ],
 })

@@ -1,0 +1,36 @@
+<main class="dashboard">
+  <header>
+    <div>
+      <p>Painel</p>
+      <h1>Bem-vindo, {{ usuario()?.nome }}</h1>
+    </div>
+
+    <app-button variant="secondary" (click)="sair()">Sair</app-button>
+  </header>
+
+  @if (loading()) {
+    <section class="empty-state">
+      <strong>Carregando ofertas...</strong>
+      <p>Estamos buscando hotéis e passagens para você.</p>
+    </section>
+  } @else if (cards().length === 0) {
+    <section class="empty-state">
+      <strong>Nenhuma oferta por aqui ainda</strong>
+      <p>Volte em instantes para ver hotéis e passagens em destaque.</p>
+    </section>
+  } @else {
+    <section class="grid">
+      @for (card of cards(); track card.tag + card.title) {
+        <article>
+          <img [src]="card.image" [alt]="card.title" />
+          <div>
+            <span>{{ card.tag }}</span>
+            <strong>{{ card.title }}</strong>
+            <p>{{ card.description }}</p>
+            <small>{{ card.meta }}</small>
+          </div>
+        </article>
+      }
+    </section>
+  }
+</main>

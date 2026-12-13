@@ -1,7 +1,7 @@
 <div class="auth-card">
   <p class="section-label">Cadastro</p>
   <h2>Crie sua conta</h2>
-  <p class="support">O cadastro fica salvo no navegador para voce testar a navegacao.</p>
+  <p class="support">Crie sua conta para salvar suas preferências e acompanhar ofertas.</p>
 
   <form (ngSubmit)="cadastrar()">
     <label>
@@ -35,7 +35,7 @@
         name="senha"
         [ngModel]="senha()"
         (ngModelChange)="senha.set($event)"
-        placeholder="Minimo 6 caracteres"
+        placeholder="Mínimo 6 caracteres"
         required
       />
     </label>
@@ -47,5 +47,5 @@
     <app-button type="submit">Cadastrar e entrar</app-button>
   </form>
 
-  <a routerLink="/login">Ja tenho uma conta</a>
+  <a routerLink="/login">Já tenho uma conta</a>
 </div>

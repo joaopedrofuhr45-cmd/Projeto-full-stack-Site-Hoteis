@@ -1,61 +1,85 @@
-# 🏨 Sistema de Gestão de Hotéis
+# 🏨 Hotel & Travel Platform
 
-Aplicação fullstack para gerenciamento de hotéis, com controle de reservas, quartos e hóspedes.
+Plataforma full stack de viagens: catálogo de hotéis e passagens com ofertas em destaque, banners promocionais e área do usuário com cadastro e login.
+
+## ✨ Funcionalidades
+
+- **Hotéis**: listagem completa e vitrine de destaques (`GET /api/hoteis`, `GET /api/hoteis/destaque`)
+- **Passagens**: listagem, maiores descontos e mais visitadas (`GET /api/passagens`, `/descontos`, `/mais-visitados`)
+- **Banners**: banner principal (hero) e carrossel promocional (`GET /api/banners/hero`, `/carousel`)
+- **Usuários**: cadastro, login e perfil (`POST /api/usuarios/cadastro`, `/login`, `/logout`, `GET /api/usuarios/perfil`)
+- **Dashboard** (Angular): reúne banner, hotéis em destaque e passagens em promoção após o login
+
+## 🔐 Autenticação
+
+O JWT é entregue em **cookie httpOnly** (`access_token`, `SameSite=Lax`, `Secure` em produção): o JavaScript do front nunca lê o token. O navegador envia o cookie automaticamente nas chamadas à API (`withCredentials`), e a sessão é restaurada pelo `GET /api/usuarios/perfil`. O guard também aceita `Authorization: Bearer` para clientes de API.
 
 ## 🛠️ Tecnologias
 
 | Camada | Tecnologia |
 |--------|-----------|
-| Frontend | Angular + SCSS |
-| Backend | NestJS + TypeScript |
-| Banco de dados | PostgreSQL |
-| Documentação | Swagger (OpenAPI) |
+| Frontend | Angular 20 (standalone components + signals) + SCSS |
+| Backend | NestJS 10 + TypeScript |
+| Banco de dados | PostgreSQL + Prisma 5 |
+| Validação | Zod |
+| Autenticação | JWT em cookie httpOnly + bcrypt |
 | Containerização | Docker + Docker Compose |
 
-## 📁 Estrutura do Projeto
+## 📁 Estrutura (MVC modular)
 
 ```
-refatorado/
-├── backend/        # API NestJS
-├── frontend/       # App Angular
-├── docker-compose.yml
-└── README.md
+Projeto-full-stack-Site-Hoteis/
+├── backend/                 # API NestJS
+│   ├── prisma/              # schema, migrations e seed
+│   └── src/
+│       ├── modules/         # usuario, hotel, passagem, banner
+│       │   └── <modulo>/    # controller → service → repositories (+ dto/ e entities/)
+│       └── shared/          # prisma, guards, filters, pipes, errors, utils
+├── frontend/                # App Angular
+│   └── src/app/
+│       ├── core/            # auth, guards, interceptors, layouts
+│       ├── features/        # auth, dashboard, catalogo
+│       └── shared/          # componentes reutilizáveis
+└── docker-compose.yml
 ```
-
-## ⚙️ Pré-requisitos
-
-- [Node.js](https://nodejs.org/) 18+
-- [Docker](https://www.docker.com/) e Docker Compose
-- [npm](https://www.npmjs.com/) ou yarn
 
 ## 🚀 Rodando com Docker (recomendado)
 
+Pré-requisitos: Docker e Docker Compose.
+
 ```bash
-# Clone o repositório
-git clone https://github.com/joaopedrofuhr45-cmd/refatorado.git
-cd refatorado
+git clone https://github.com/joaopedrofuhr45-cmd/Projeto-full-stack-Site-Hoteis.git
+cd Projeto-full-stack-Site-Hoteis
 
-# Copie e configure as variáveis de ambiente
 cp backend/.env.example backend/.env
-
-# Suba todos os serviços
 docker compose up --build
+```
+
+O backend roda as migrations na subida (`prisma migrate deploy`). Para popular o banco com os dados de demonstração:
+
+```bash
+docker compose exec backend npx prisma db seed
 ```
 
 | Serviço | URL |
 |---------|-----|
 | Frontend | http://localhost:4200 |
 | Backend (API) | http://localhost:3000 |
-| Swagger | http://localhost:3000/api/docs |
 
-## 🧑‍💻 Rodando Localmente (sem Docker)
+No Docker, o nginx do frontend faz proxy de `/api` para o backend — front e API ficam na mesma origem e o cookie de autenticação é first-party.
+
+## 🧑‍💻 Rodando localmente (sem Docker)
+
+Pré-requisitos: Node.js 20+, PostgreSQL.
 
 ### Backend
 
 ```bash
 cd backend
 npm install
-cp .env.example .env   # configure as variáveis
+cp .env.example .env        # ajuste DATABASE_URL, JWT_SECRET e API_KEY
+npx prisma migrate dev      # cria as tabelas
+npm run seed                # popula hotéis, passagens, banners e o usuário demo
 npm run start:dev
 ```
 
@@ -64,69 +88,26 @@ npm run start:dev
 ```bash
 cd frontend
 npm install
-ng serve
+npm start                   # http://localhost:4200 (proxy /api → localhost:3000)
 ```
 
-## 🔧 Variáveis de Ambiente
+Usuário de demonstração criado pelo seed: `demo@email.com` / `123456` (troque em qualquer ambiente real).
 
-Crie um arquivo `.env` dentro de `backend/` com base no `.env.example`:
+## 🔧 Variáveis de ambiente (backend/.env)
 
 ```env
-# App
 PORT=3000
 NODE_ENV=development
-
-# Banco de dados
-DATABASE_HOST=localhost
-DATABASE_PORT=5432
-DATABASE_USER=postgres
-DATABASE_PASSWORD=postgres
-DATABASE_NAME=hoteis
-
-# JWT
-JWT_SECRET=sua_chave_secreta
-JWT_EXPIRES_IN=7d
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/hoteis?schema=public"
+JWT_SECRET="troque-esta-chave"
+API_KEY="troque-esta-chave"
+FRONTEND_URL="http://localhost:4200"
 ```
 
-## 📖 Documentação da API
+## 📝 Scripts
 
-Com o backend rodando, acesse o Swagger em:
-
-```
-http://localhost:3000/api/docs
-```
-
-## 🐳 Deploy no Render
-
-O projeto está configurado para deploy no [Render](https://render.com/).
-
-**Backend (Web Service):**
-- Build Command: `cd backend && npm install && npm run build`
-- Start Command: `cd backend && npm run start:prod`
-
-**Frontend (Static Site):**
-- Build Command: `cd frontend && npm install && ng build --configuration=production`
-- Publish Directory: `frontend/dist/frontend/browser`
-
-**Banco de dados:**
-- Crie um serviço **PostgreSQL** no Render e conecte via `DATABASE_URL`.
-
-## 📝 Scripts disponíveis
-
-### Backend
-```bash
-npm run start:dev    # Desenvolvimento com hot reload
-npm run build        # Build de produção
-npm run start:prod   # Inicia em produção
-npm run test         # Testes unitários
-```
-
-### Frontend
-```bash
-ng serve             # Desenvolvimento
-ng build             # Build de produção
-ng test              # Testes
-```
+Backend: `npm run start:dev` · `npm run build` · `npm run start:prod` · `npm run seed` · `npm run prisma:studio`
+Frontend: `npm start` · `npm run build` · `npm test`
 
 ## 📄 Licença
 

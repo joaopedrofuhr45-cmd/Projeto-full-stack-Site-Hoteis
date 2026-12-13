@@ -1,7 +1,8 @@
 import { Component, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../../../core/services/auth.service';
+import { AuthService } from '../../../../core/auth/auth.service';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
 
 @Component({
@@ -15,6 +16,7 @@ export class RegisterComponent {
   readonly email = signal('');
   readonly senha = signal('');
   readonly error = signal('');
+  readonly enviando = signal(false);
 
   constructor(
     private readonly authService: AuthService,
@@ -22,22 +24,30 @@ export class RegisterComponent {
   ) {}
 
   cadastrar(): void {
+    if (this.enviando()) return;
+
     if (this.nome().trim().length < 3 || this.senha().length < 6) {
-      this.error.set('Informe um nome valido e uma senha com pelo menos 6 caracteres.');
+      this.error.set('Informe um nome válido e uma senha com pelo menos 6 caracteres.');
       return;
     }
 
-    const ok = this.authService.register({
-      nome: this.nome(),
-      email: this.email(),
-      senha: this.senha(),
-    });
+    this.enviando.set(true);
+    this.error.set('');
 
-    if (!ok) {
-      this.error.set('Esse email ja esta cadastrado.');
-      return;
-    }
-
-    this.router.navigateByUrl('/dashboard');
+    this.authService
+      .register({
+        nome: this.nome(),
+        email: this.email(),
+        senha: this.senha(),
+      })
+      .subscribe({
+        next: () => this.router.navigateByUrl('/dashboard'),
+        error: (erro: HttpErrorResponse) => {
+          this.enviando.set(false);
+          this.error.set(
+            erro.error?.message ?? 'Não foi possível cadastrar. Tente de novo.',
+          );
+        },
+      });
   }
 }
