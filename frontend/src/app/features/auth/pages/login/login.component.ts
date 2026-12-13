@@ -1,7 +1,8 @@
 import { Component, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../../../core/services/auth.service';
+import { AuthService } from '../../../../core/auth/auth.service';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
 
 @Component({
@@ -11,9 +12,10 @@ import { ButtonComponent } from '../../../../shared/components/button/button.com
   styleUrl: './login.component.scss',
 })
 export class LoginComponent {
-  readonly email = signal('demo@email.com');
-  readonly senha = signal('123456');
+  readonly email = signal('');
+  readonly senha = signal('');
   readonly error = signal('');
+  readonly enviando = signal(false);
 
   constructor(
     private readonly authService: AuthService,
@@ -21,16 +23,20 @@ export class LoginComponent {
   ) {}
 
   entrar(): void {
-    const ok = this.authService.login({
-      email: this.email(),
-      senha: this.senha(),
-    });
+    if (this.enviando()) return;
+    this.enviando.set(true);
+    this.error.set('');
 
-    if (!ok) {
-      this.error.set('Email ou senha invalidos. Use demo@email.com e 123456.');
-      return;
-    }
-
-    this.router.navigateByUrl('/dashboard');
+    this.authService
+      .login({ email: this.email(), senha: this.senha() })
+      .subscribe({
+        next: () => this.router.navigateByUrl('/dashboard'),
+        error: (erro: HttpErrorResponse) => {
+          this.enviando.set(false);
+          this.error.set(
+            erro.error?.message ?? 'Não foi possível entrar. Tente de novo.',
+          );
+        },
+      });
   }
 }

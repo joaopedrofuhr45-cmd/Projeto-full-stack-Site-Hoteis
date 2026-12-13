@@ -1,11 +1,13 @@
 import { Module } from '@nestjs/common';
 import { HotelController } from './hotel.controller';
-import { HotelRepository } from './infrastructure/hotel.repository';
-import { HOTEL_REPOSITORY } from './domain/hotel.repository.interface';
+import { HotelService } from './hotel.service';
+import { HotelRepository } from './repositories/hotel.repository';
+import { HOTEL_REPOSITORY } from './repositories/hotel.repository.interface';
 
 @Module({
   controllers: [HotelController],
   providers: [
+    HotelService,
     { provide: HOTEL_REPOSITORY, useClass: HotelRepository },
   ],
 })

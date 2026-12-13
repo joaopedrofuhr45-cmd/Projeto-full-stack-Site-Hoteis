@@ -1,29 +1,22 @@
-import { Controller, Get, Inject } from '@nestjs/common';
-import { IPassagemRepository, PASSAGEM_REPOSITORY } from './domain/passagem.repository.interface';
-import { PassagemMapper } from './domain/passagem.dto';
+import { Controller, Get } from '@nestjs/common';
+import { PassagemService } from './passagem.service';
 
 @Controller('api/passagens')
 export class PassagemController {
-  constructor(
-    @Inject(PASSAGEM_REPOSITORY)
-    private readonly repository: IPassagemRepository,
-  ) {}
+  constructor(private readonly passagemService: PassagemService) {}
 
   @Get()
-  async listar() {
-    const passagens = await this.repository.findAll();
-    return PassagemMapper.toDTOList(passagens);
+  listar() {
+    return this.passagemService.listar();
   }
 
   @Get('descontos')
-  async maioresDescontos() {
-    const passagens = await this.repository.findMaioresDescontos();
-    return PassagemMapper.toDTOList(passagens);
+  maioresDescontos() {
+    return this.passagemService.listarMaioresDescontos();
   }
 
   @Get('mais-visitados')
-  async maisVisitados() {
-    const passagens = await this.repository.findMaisVisitados();
-    return PassagemMapper.toDTOList(passagens);
+  maisVisitados() {
+    return this.passagemService.listarMaisVisitados();
   }
 }
