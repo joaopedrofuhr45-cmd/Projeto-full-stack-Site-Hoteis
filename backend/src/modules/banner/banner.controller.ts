@@ -1,4 +1,5 @@
-import { Controller, Get, Post, Body, UsePipes } from '@nestjs/common';
+import { Controller, Get, Post, Body, UsePipes, UseGuards } from '@nestjs/common';
+import { ApiKeyGuard } from '../../shared/guards/api-key.guard';
 import { BannerService } from './banner.service';
 import { BannerCreateDTO, BannerCreateSchema } from './dto/banner.dto';
 import { ZodValidationPipe } from '../../shared/pipes/zod-validation.pipe';
@@ -8,6 +9,7 @@ export class BannerController {
   constructor(private readonly bannerService: BannerService) {}
 
   @Post()
+  @UseGuards(ApiKeyGuard)
   @UsePipes(new ZodValidationPipe(BannerCreateSchema))
   criar(@Body() body: BannerCreateDTO) {
     return this.bannerService.criar(body);

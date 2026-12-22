@@ -1,9 +1,9 @@
 import { HotelEntity } from '../entities/hotel.entity';
-import { HotelCreateDTO } from '../dto/hotel.dto';
+import { HotelCreateDTO, HotelFiltroDTO } from '../dto/hotel.dto';
 
 export interface IHotelRepository {
   criar(dados: HotelCreateDTO): Promise<HotelEntity>;
-  findAll(): Promise<HotelEntity[]>;
+  findAll(filtro?: HotelFiltroDTO): Promise<HotelEntity[]>;
   findDestaque(): Promise<HotelEntity[]>;
   findById(id: number): Promise<HotelEntity | null>;
 }

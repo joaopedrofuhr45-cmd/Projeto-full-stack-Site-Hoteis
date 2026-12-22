@@ -11,6 +11,10 @@ export class HotelEntity {
   private readonly imagem: string;
   private readonly localizacao: string;
   private readonly destaque: boolean;
+  private readonly cidade: string;
+  private readonly comodidades: string[];
+  private readonly latitude: number | null;
+  private readonly longitude: number | null;
   private readonly criadoEm: Date;
   private readonly atualizadoEm: Date;
 
@@ -23,6 +27,10 @@ export class HotelEntity {
     imagem: string;
     localizacao: string;
     destaque: boolean;
+    cidade: string;
+    comodidades: string[];
+    latitude: number | null;
+    longitude: number | null;
     criadoEm: Date;
     atualizadoEm: Date;
   }) {
@@ -42,6 +50,10 @@ export class HotelEntity {
     this.imagem = props.imagem;
     this.localizacao = props.localizacao.trim();
     this.destaque = props.destaque;
+    this.cidade = props.cidade;
+    this.comodidades = props.comodidades;
+    this.latitude = props.latitude;
+    this.longitude = props.longitude;
     this.criadoEm = props.criadoEm;
     this.atualizadoEm = props.atualizadoEm;
   }
@@ -82,6 +94,10 @@ export class HotelEntity {
   get getImagem(): string { return this.imagem; }
   get getLocalizacao(): string { return this.localizacao; }
   get getDestaque(): boolean { return this.destaque; }
+  get getCidade(): string { return this.cidade; }
+  get getComodidades(): string[] { return [...this.comodidades]; }
+  get getLatitude(): number | null { return this.latitude; }
+  get getLongitude(): number | null { return this.longitude; }
   get getCriadoEm(): Date { return this.criadoEm; }
   get getAtualizadoEm(): Date { return this.atualizadoEm; }
 }

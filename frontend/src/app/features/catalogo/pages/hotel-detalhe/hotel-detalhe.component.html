@@ -1,0 +1,86 @@
+<main class="container pagina">
+  <a routerLink="/dashboard" class="voltar">← Voltar</a>
+
+  @if (hotel(); as h) {
+    <div class="detalhe">
+      <div class="detalhe-conteudo">
+        <img class="capa" [src]="h.imagem" [alt]="h.nome" />
+        <div>
+          <span class="estrelas" [attr.aria-label]="h.estrelas + ' estrelas'">{{ '★★★★★'.slice(0, h.estrelas) }}</span>
+          <h1>{{ h.nome }}</h1>
+          <p class="suave">{{ h.localizacao }}</p>
+        </div>
+        <p>{{ h.descricao }}</p>
+        <ul class="chips">
+          @for (item of h.comodidades; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+
+        @if (mapa(); as url) {
+          <section>
+            <h2>Onde fica</h2>
+            <p class="suave">Localização aproximada em {{ h.localizacao }}.</p>
+            <iframe [src]="url" title="Mapa do hotel" loading="lazy"></iframe>
+          </section>
+        }
+
+        @if (voos().length) {
+          <section>
+            <h2>Voos para {{ h.cidade }}</h2>
+            @for (voo of voos(); track voo.id) {
+              <a class="voo card" [routerLink]="['/passagens', voo.id]">
+                <span><strong>{{ voo.origem }} → {{ voo.destino }}</strong><br />{{ voo.companhia }} · {{ voo.dataPartida | date: 'dd/MM HH:mm' }}</span>
+                <span class="preco">{{ voo.precoComDesconto | currency }}</span>
+              </a>
+            }
+          </section>
+        }
+      </div>
+
+      <form class="compra card" (ngSubmit)="reservar()">
+        <h2>Planejar estadia</h2>
+        <p><span class="preco">{{ h.preco | currency }}</span>&ngsp;<span class="suave">por noite / quarto</span></p>
+
+        <div class="duas">
+          <label class="campo">Check-in
+            <input type="date" name="checkIn" [min]="hoje" [ngModel]="checkIn()" (ngModelChange)="checkIn.set($event); alterar()" required />
+          </label>
+          <label class="campo">Check-out
+            <input type="date" name="checkOut" [min]="checkIn()" [ngModel]="checkOut()" (ngModelChange)="checkOut.set($event); alterar()" required />
+          </label>
+          <label class="campo">Hóspedes
+            <input type="number" name="viajantes" min="1" max="9" [ngModel]="viajantes()" (ngModelChange)="viajantes.set($event); alterar()" required />
+          </label>
+          <label class="campo">Quartos
+            <input type="number" name="quartos" min="1" max="5" [ngModel]="quartos()" (ngModelChange)="quartos.set($event); alterar()" required />
+          </label>
+        </div>
+
+        @if (noites()) {
+          <p class="linha"><span>{{ noites() }} noite(s) × {{ quartos() }} quarto(s)</span></p>
+          <p class="linha total"><span>Total</span><span class="preco">{{ total() | currency }}</span></p>
+        } @else {
+          <p class="erro">O check-out deve ser depois do check-in.</p>
+        }
+
+        @if (erro()) {
+          <p class="erro" role="alert">{{ erro() }}</p>
+        }
+
+        @if (confirmado()) {
+          <p class="sucesso" role="status">Reserva confirmada! <a routerLink="/minhas-viagens">Ver minhas viagens</a></p>
+        } @else {
+          <button type="submit" class="btn btn-bloco" [disabled]="!noites() || enviando()">
+            {{ enviando() ? 'Reservando...' : 'Reservar agora' }}
+          </button>
+        }
+        <small class="suave">Projeto de estudo: pagamento simulado, nada é cobrado.</small>
+      </form>
+    </div>
+  } @else if (hotel() === null) {
+    <p class="aviso">Hotel não encontrado.</p>
+  } @else {
+    <p class="aviso">Carregando...</p>
+  }
+</main>

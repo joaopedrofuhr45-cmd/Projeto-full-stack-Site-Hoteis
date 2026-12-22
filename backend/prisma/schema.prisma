@@ -12,7 +12,8 @@ model Usuario {
   nome     String
   email    String   @unique
   senha    String
-  criadoEm DateTime @default(now())
+  criadoEm DateTime  @default(now())
+  reservas Reserva[]
 
   @@map("usuarios")
 }
@@ -26,6 +27,8 @@ model Passagem {
   imagem      String
   dataPartida DateTime
   companhia   String
+  duracaoMinutos Int     @default(120)
+  reservas       Reserva[]
 
   @@map("passagens")
 }
@@ -39,6 +42,11 @@ model Hotel {
   imagem       String
   localizacao  String
   destaque     Boolean  @default(false)
+  cidade       String   @default("")
+  comodidades  String[] @default([])
+  latitude     Float?
+  longitude    Float?
+  reservas     Reserva[]
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
 
@@ -57,4 +65,25 @@ model Banner {
   atualizadoEm DateTime @updatedAt
 
   @@map("banners")
+}
+
+model Reserva {
+  id         Int       @id @default(autoincrement())
+  usuarioId  Int
+  hotelId    Int?
+  passagemId Int?
+  checkIn    DateTime?
+  checkOut   DateTime?
+  viajantes  Int
+  quartos    Int?
+  total      Float
+  status     String    @default("CONFIRMADA")
+  criadoEm   DateTime  @default(now())
+
+  usuario  Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  hotel    Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  passagem Passagem? @relation(fields: [passagemId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+  @@map("reservas")
 }

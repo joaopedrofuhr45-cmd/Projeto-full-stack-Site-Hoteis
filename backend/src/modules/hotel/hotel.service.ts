@@ -1,6 +1,7 @@
 import { Injectable, Inject } from '@nestjs/common';
+import { NotFoundError } from '../../shared/errors/not-found.error';
 import { IHotelRepository, HOTEL_REPOSITORY } from './repositories/hotel.repository.interface';
-import { HotelMapper, HotelResponseDTO } from './dto/hotel.dto';
+import { HotelMapper, HotelResponseDTO, HotelFiltroDTO } from './dto/hotel.dto';
 
 @Injectable()
 export class HotelService {
@@ -9,8 +10,14 @@ export class HotelService {
     private readonly repository: IHotelRepository,
   ) {}
 
-  async listar(): Promise<HotelResponseDTO[]> {
-    const hoteis = await this.repository.findAll();
+  async buscarPorId(id: number): Promise<HotelResponseDTO> {
+    const hotel = await this.repository.findById(id);
+    if (!hotel) throw new NotFoundError('Hotel não encontrado');
+    return HotelMapper.toDTO(hotel);
+  }
+
+  async listar(filtro: HotelFiltroDTO): Promise<HotelResponseDTO[]> {
+    const hoteis = await this.repository.findAll(filtro);
     return HotelMapper.toDTOList(hoteis);
   }
 

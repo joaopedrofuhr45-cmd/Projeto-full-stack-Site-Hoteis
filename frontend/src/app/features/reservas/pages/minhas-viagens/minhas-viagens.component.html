@@ -1,0 +1,37 @@
+<main class="container pagina">
+  <h1>Minhas viagens</h1>
+
+  @if (erro()) {
+    <p class="erro" role="alert">{{ erro() }}</p>
+  }
+
+  @if (reservas(); as lista) {
+    @for (r of lista; track r.id) {
+      <article class="card item" [class.cancelada]="r.status === 'CANCELADA'">
+        <img [src]="r.imagem" [alt]="r.titulo" />
+        <div>
+          <span class="selo">{{ r.tipo === 'hotel' ? 'Hotel' : 'Voo' }} · {{ r.status === 'CANCELADA' ? 'Cancelada' : 'Confirmada' }}</span>
+          <h3>{{ r.titulo }}</h3>
+          @if (r.tipo === 'hotel') {
+            <p class="suave">{{ r.checkIn | date: 'dd/MM/yyyy' : 'UTC' }} a {{ r.checkOut | date: 'dd/MM/yyyy' : 'UTC' }} · {{ r.quartos }} quarto(s) · {{ r.viajantes }} hóspede(s)</p>
+          } @else {
+            <p class="suave">{{ r.dataPartida | date: 'dd/MM/yyyy HH:mm' }} · {{ r.viajantes }} passageiro(s)</p>
+          }
+        </div>
+        <div class="lado">
+          <span class="preco">{{ r.total | currency }}</span>
+          @if (r.status === 'CONFIRMADA') {
+            <button type="button" class="btn btn-contorno" (click)="cancelar(r)">Cancelar</button>
+          }
+        </div>
+      </article>
+    } @empty {
+      <div class="aviso">
+        <p>Você ainda não tem viagens.</p>
+        <a routerLink="/dashboard" class="btn">Explorar destinos</a>
+      </div>
+    }
+  } @else if (!erro()) {
+    <p class="aviso">Carregando...</p>
+  }
+</main>

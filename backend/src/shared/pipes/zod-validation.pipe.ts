@@ -12,11 +12,7 @@ export class ZodValidationPipe implements PipeTransform {
       return result.data;
     }
 
-    const errors = result.error.errors.map(err => ({
-      path: err.path.join('.'),
-      message: err.message,
-    }));
-
-    throw new BadRequestError(`Dados inválidos: ${JSON.stringify(errors)}`);
+    // Mensagem legível: ela aparece direto na tela do usuário.
+    throw new BadRequestError(result.error.errors.map(err => err.message).join('; '));
   }
 }

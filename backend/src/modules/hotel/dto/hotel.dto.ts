@@ -12,6 +12,10 @@ export interface HotelResponseDTO {
   imagem: string;
   localizacao: string;
   destaque: boolean;
+  cidade: string;
+  comodidades: string[];
+  latitude: number | null;
+  longitude: number | null;
   criadoEm: string;
   atualizadoEm: string;
 }
@@ -29,6 +33,18 @@ export const HotelCreateSchema = z.object({
 
 export type HotelCreateDTO = z.infer<typeof HotelCreateSchema>;
 
+// --- Filtros de busca (query string) ---
+export const HotelFiltroSchema = z.object({
+  busca: z.string().trim().max(80).optional(),
+  precoMax: z.coerce
+    .number({ invalid_type_error: 'Preço máximo deve ser um número' })
+    .positive('Preço máximo deve ser positivo').optional(),
+  estrelas: z.coerce.number().int().min(1).max(5).optional(),
+  ordem: z.enum(['preco_asc', 'preco_desc', 'estrelas']).optional(),
+});
+
+export type HotelFiltroDTO = z.infer<typeof HotelFiltroSchema>;
+
 // --- Mapper ---
 export class HotelMapper {
   static toEntity(data: {
@@ -40,6 +56,10 @@ export class HotelMapper {
     imagem: string;
     localizacao: string;
     destaque: boolean;
+    cidade: string;
+    comodidades: string[];
+    latitude: number | null;
+    longitude: number | null;
     criadoEm: Date;
     atualizadoEm: Date;
   }): HotelEntity {
@@ -57,6 +77,10 @@ export class HotelMapper {
       imagem: h.getImagem,
       localizacao: h.getLocalizacao,
       destaque: h.getDestaque,
+      cidade: h.getCidade,
+      comodidades: h.getComodidades,
+      latitude: h.getLatitude,
+      longitude: h.getLongitude,
       criadoEm: h.getCriadoEm.toISOString(),
       atualizadoEm: h.getAtualizadoEm.toISOString(),
     };

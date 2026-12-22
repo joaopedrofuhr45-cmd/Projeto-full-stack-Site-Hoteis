@@ -6,6 +6,7 @@ import { HOTEL_REPOSITORY } from './repositories/hotel.repository.interface';
 
 @Module({
   controllers: [HotelController],
+  exports: [HOTEL_REPOSITORY],
   providers: [
     HotelService,
     { provide: HOTEL_REPOSITORY, useClass: HotelRepository },

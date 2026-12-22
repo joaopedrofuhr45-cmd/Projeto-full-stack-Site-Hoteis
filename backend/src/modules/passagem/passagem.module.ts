@@ -6,6 +6,7 @@ import { PASSAGEM_REPOSITORY } from './repositories/passagem.repository.interfac
 
 @Module({
   controllers: [PassagemController],
+  exports: [PASSAGEM_REPOSITORY],
   providers: [
     PassagemService,
     { provide: PASSAGEM_REPOSITORY, useClass: PassagemRepository },

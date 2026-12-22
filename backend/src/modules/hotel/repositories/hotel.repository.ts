@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../shared/prisma/prisma.service';
 import { IHotelRepository } from './hotel.repository.interface';
-import { HotelMapper, HotelCreateDTO } from '../dto/hotel.dto';
+import { HotelMapper, HotelCreateDTO, HotelFiltroDTO } from '../dto/hotel.dto';
 import { HotelEntity } from '../entities/hotel.entity';
 
 @Injectable()
@@ -15,8 +15,22 @@ export class HotelRepository implements IHotelRepository {
     return HotelMapper.toEntity(row);
   }
 
-  async findAll(): Promise<HotelEntity[]> {
-    const rows = await this.prisma.hotel.findMany();
+  async findAll({ busca, precoMax, estrelas, ordem }: HotelFiltroDTO = {}): Promise<HotelEntity[]> {
+    const contem = { contains: busca, mode: 'insensitive' as const };
+    const orderBy = {
+      preco_asc: { preco: 'asc' as const },
+      preco_desc: { preco: 'desc' as const },
+      estrelas: { estrelas: 'desc' as const },
+    };
+
+    const rows = await this.prisma.hotel.findMany({
+      where: {
+        ...(busca ? { OR: [{ nome: contem }, { localizacao: contem }] } : {}),
+        preco: { lte: precoMax },
+        estrelas: { gte: estrelas },
+      },
+      orderBy: ordem ? orderBy[ordem] : { destaque: 'desc' },
+    });
     return rows.map(r => HotelMapper.toEntity(r));
   }
 

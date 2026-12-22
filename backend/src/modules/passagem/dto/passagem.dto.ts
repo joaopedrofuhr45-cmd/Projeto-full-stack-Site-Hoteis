@@ -14,6 +14,7 @@ export interface PassagemResponseDTO {
   imagem: string;
   dataPartida: string; // ISO string para a API
   companhia: string;
+  duracaoMinutos: number;
 }
 
 // --- Schema de criação (Zod) ---
@@ -40,6 +41,7 @@ export class PassagemMapper {
     imagem: string;
     dataPartida: string | Date;
     companhia: string;
+    duracaoMinutos: number;
   }): Passagem {
     return new Passagem({
       ...data,
@@ -60,6 +62,7 @@ export class PassagemMapper {
       imagem: p.getImagem,
       dataPartida: p.getDataPartida.toISOString(),
       companhia: p.getCompanhia,
+      duracaoMinutos: p.getDuracaoMinutos,
     };
   }
 

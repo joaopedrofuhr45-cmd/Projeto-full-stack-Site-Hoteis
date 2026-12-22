@@ -4,6 +4,7 @@ import { PassagemModule } from './modules/passagem/passagem.module';
 import { UsuarioModule } from './modules/usuario/usuario.module';
 import { BannerModule } from './modules/banner/banner.module';
 import { HotelModule } from './modules/hotel/hotel.module';
+import { ReservaModule } from './modules/reserva/reserva.module';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { HotelModule } from './modules/hotel/hotel.module';
     UsuarioModule,
     BannerModule,
     HotelModule,
+    ReservaModule,
   ],
 })
 export class AppModule {}

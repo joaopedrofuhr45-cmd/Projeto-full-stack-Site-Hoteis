@@ -11,6 +11,7 @@ export class Passagem {
   private readonly imagem: string;
   private readonly dataPartida: Date;
   private readonly companhia: string;
+  private readonly duracaoMinutos: number;
 
   constructor(props: {
     id: number;
@@ -21,6 +22,7 @@ export class Passagem {
     imagem: string;
     dataPartida: Date;
     companhia: string;
+    duracaoMinutos: number;
   }) {
     if (!props.origem?.trim()) throw new BadRequestError('Origem é obrigatória');
     if (!props.destino?.trim()) throw new BadRequestError('Destino é obrigatório');
@@ -41,6 +43,7 @@ export class Passagem {
     this.imagem = props.imagem;
     this.dataPartida = props.dataPartida;
     this.companhia = props.companhia.trim();
+    this.duracaoMinutos = props.duracaoMinutos;
   }
 
   // --- Comportamentos de domínio ---
@@ -74,4 +77,5 @@ export class Passagem {
   get getImagem(): string { return this.imagem; }
   get getDataPartida(): Date { return this.dataPartida; }
   get getCompanhia(): string { return this.companhia; }
+  get getDuracaoMinutos(): number { return this.duracaoMinutos; }
 }

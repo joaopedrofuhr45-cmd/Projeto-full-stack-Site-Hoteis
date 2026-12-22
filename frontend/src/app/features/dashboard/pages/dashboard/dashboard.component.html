@@ -1,36 +1,111 @@
-<main class="dashboard">
-  <header>
-    <div>
-      <p>Painel</p>
-      <h1>Bem-vindo, {{ usuario()?.nome }}</h1>
+<section class="hero">
+  <div class="container">
+    <h1>Para onde você quer ir?</h1>
+    <p>Hotéis e passagens pelo Brasil em um só lugar.</p>
+
+    <div class="busca">
+      <label class="campo">
+        Destino ou hotel
+        <input type="search" placeholder="Ex.: Recife" [ngModel]="filtro().busca" (ngModelChange)="filtrar({ busca: $event })" />
+      </label>
+      <label class="campo">
+        Diária até (R$)
+        <input type="number" min="1" placeholder="Qualquer" [ngModel]="filtro().precoMax" (ngModelChange)="filtrar({ precoMax: $event })" />
+      </label>
+      <label class="campo">
+        Estrelas
+        <select [ngModel]="filtro().estrelas" (ngModelChange)="filtrar({ estrelas: $event })">
+          <option [ngValue]="null">Todas</option>
+          <option [ngValue]="3">3 ou mais</option>
+          <option [ngValue]="4">4 ou mais</option>
+          <option [ngValue]="5">5</option>
+        </select>
+      </label>
+      <label class="campo">
+        Ordenar
+        <select [ngModel]="filtro().ordem" (ngModelChange)="filtrar({ ordem: $event })">
+          <option value="">Destaques</option>
+          <option value="preco_asc">Menor preço</option>
+          <option value="preco_desc">Maior preço</option>
+          <option value="estrelas">Mais estrelas</option>
+        </select>
+      </label>
     </div>
+  </div>
+</section>
 
-    <app-button variant="secondary" (click)="sair()">Sair</app-button>
-  </header>
+<main class="container pagina">
+  <h2>Hotéis</h2>
 
-  @if (loading()) {
-    <section class="empty-state">
-      <strong>Carregando ofertas...</strong>
-      <p>Estamos buscando hotéis e passagens para você.</p>
-    </section>
-  } @else if (cards().length === 0) {
-    <section class="empty-state">
-      <strong>Nenhuma oferta por aqui ainda</strong>
-      <p>Volte em instantes para ver hotéis e passagens em destaque.</p>
-    </section>
+  @if (erro()) {
+    <p class="erro">Não foi possível carregar os hotéis. Verifique se a API está rodando.</p>
+  } @else if (carregando() && !hoteis().length) {
+    <p class="aviso">Carregando hotéis...</p>
+  } @else if (!hoteis().length) {
+    <div class="aviso">
+      <p>Nenhum hotel com esses filtros.</p>
+      <button type="button" class="btn btn-contorno" (click)="limpar()">Limpar filtros</button>
+    </div>
   } @else {
-    <section class="grid">
-      @for (card of cards(); track card.tag + card.title) {
-        <article>
-          <img [src]="card.image" [alt]="card.title" />
-          <div>
-            <span>{{ card.tag }}</span>
-            <strong>{{ card.title }}</strong>
-            <p>{{ card.description }}</p>
-            <small>{{ card.meta }}</small>
+    <div class="grade">
+      @for (hotel of hoteis(); track hotel.id) {
+        <a class="card" [routerLink]="['/hoteis', hotel.id]">
+          <div class="card-foto">
+            <img [src]="hotel.imagem" [alt]="hotel.nome" loading="lazy" />
+            @if (hotel.destaque) {
+              <span class="etiqueta">Destaque</span>
+            }
           </div>
-        </article>
+          <div class="card-corpo">
+            <span class="estrelas" [attr.aria-label]="hotel.estrelas + ' estrelas'">{{ '★★★★★'.slice(0, hotel.estrelas) }}</span>
+            <h3>{{ hotel.nome }}</h3>
+            <p class="suave">{{ hotel.localizacao }}</p>
+            <div class="card-rodape">
+              <span><span class="preco">{{ hotel.preco | currency }}</span>&ngsp;<small class="suave">/ noite</small></span>
+              <strong class="acao">Ver hotel →</strong>
+            </div>
+          </div>
+        </a>
       }
-    </section>
+    </div>
   }
+
+  @if (destinos().length) {
+    <h2>Destinos populares</h2>
+    <div class="destinos">
+      @for (d of destinos(); track d.cidade) {
+        <button type="button" class="destino" (click)="irPara(d.cidade)">
+          <img [src]="d.imagem" [alt]="d.cidade" loading="lazy" />
+          <span>{{ d.cidade }}</span>
+        </button>
+      }
+    </div>
+  }
+
+  @if (voos().length) {
+    <h2>Passagens em promoção</h2>
+    <div class="grade">
+      @for (voo of voos(); track voo.id) {
+        <a class="card" [routerLink]="['/passagens', voo.id]">
+          <img [src]="voo.imagem" [alt]="voo.destino" loading="lazy" />
+          <div class="card-corpo">
+            <span class="selo">-{{ voo.desconto }}%</span>
+            <h3>{{ voo.origem }} → {{ voo.destino }}</h3>
+            <p class="suave">{{ voo.companhia }} · {{ voo.dataPartida | date: "d 'de' MMMM" }}</p>
+            <div class="card-rodape">
+              <span><s class="suave">{{ voo.preco | currency }}</s>&ngsp;<span class="preco">{{ voo.precoComDesconto | currency }}</span></span>
+              <strong class="acao">Ver voo →</strong>
+            </div>
+          </div>
+        </a>
+      }
+    </div>
+  }
+
+  <h2>Como funciona</h2>
+  <div class="passos">
+    <div class="card"><div class="card-corpo"><h3>Escolha o destino</h3><p class="suave">Compare hotéis e voos e veja onde cada um fica.</p></div></div>
+    <div class="card"><div class="card-corpo"><h3>Planeje e reserve</h3><p class="suave">Defina datas e hóspedes e veja o total antes de confirmar.</p></div></div>
+    <div class="card"><div class="card-corpo"><h3>Acompanhe</h3><p class="suave">Consulte ou cancele em Minhas viagens.</p></div></div>
+  </div>
 </main>

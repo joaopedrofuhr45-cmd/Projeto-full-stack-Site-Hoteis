@@ -1,0 +1,66 @@
+<main class="container pagina">
+  <a routerLink="/dashboard" class="voltar">← Voltar</a>
+
+  @if (voo(); as v) {
+    <div class="detalhe">
+      <div class="detalhe-conteudo">
+        <img class="capa" [src]="v.imagem" [alt]="v.destino" />
+        <div>
+          <span class="selo">-{{ v.desconto }}%</span>
+          <h1>{{ v.origem }} → {{ v.destino }}</h1>
+          <p class="suave">{{ v.companhia }} · {{ v.dataPartida | date: "EEEE, d 'de' MMMM" }}</p>
+        </div>
+
+        <ul class="chips">
+          <li>Saída {{ v.dataPartida | date: 'HH:mm' }}</li>
+          <li>Chegada {{ chegada(v.dataPartida, v.duracaoMinutos) | date: 'HH:mm' }}</li>
+          <li>Duração {{ (v.duracaoMinutos - (v.duracaoMinutos % 60)) / 60 }}h {{ v.duracaoMinutos % 60 }}min</li>
+        </ul>
+
+        @if (hoteis().length) {
+          <section>
+            <h2>Onde ficar em {{ v.destino }}</h2>
+            <div class="grade">
+              @for (h of hoteis(); track h.id) {
+                <a class="card" [routerLink]="['/hoteis', h.id]">
+                  <img [src]="h.imagem" [alt]="h.nome" />
+                  <div class="card-corpo">
+                    <h3>{{ h.nome }}</h3>
+                    <p>{{ h.preco | currency }} <span class="suave">/ noite</span></p>
+                  </div>
+                </a>
+              }
+            </div>
+          </section>
+        }
+      </div>
+
+      <form class="compra card" (ngSubmit)="comprar()">
+        <h2>Comprar passagem</h2>
+        <p><s class="suave">{{ v.preco | currency }}</s>&ngsp;<span class="preco">{{ v.precoComDesconto | currency }}</span>&ngsp;<span class="suave">por pessoa</span></p>
+
+        <label class="campo">Passageiros
+          <input type="number" name="viajantes" min="1" max="9" [ngModel]="viajantes()" (ngModelChange)="alterar($event)" required />
+        </label>
+        <p class="linha total"><span>Total</span><span class="preco">{{ total() | currency }}</span></p>
+
+        @if (erro()) {
+          <p class="erro" role="alert">{{ erro() }}</p>
+        }
+
+        @if (confirmado()) {
+          <p class="sucesso" role="status">Passagem comprada! <a routerLink="/minhas-viagens">Ver minhas viagens</a></p>
+        } @else {
+          <button type="submit" class="btn btn-bloco" [disabled]="!v.disponivel || enviando()">
+            {{ !v.disponivel ? 'Voo encerrado' : enviando() ? 'Processando...' : 'Comprar agora' }}
+          </button>
+        }
+        <small class="suave">Projeto de estudo: pagamento simulado, nada é cobrado.</small>
+      </form>
+    </div>
+  } @else if (voo() === null) {
+    <p class="aviso">Passagem não encontrada.</p>
+  } @else {
+    <p class="aviso">Carregando...</p>
+  }
+</main>

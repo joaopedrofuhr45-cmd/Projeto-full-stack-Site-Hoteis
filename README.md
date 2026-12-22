@@ -112,3 +112,21 @@ Frontend: `npm start` · `npm run build` · `npm test`
 ## 📄 Licença
 
 MIT
+
+## Reservas e viagens
+
+- Busca de hotéis: `GET /api/hoteis?busca&precoMax&estrelas&ordem`
+- Detalhes: `GET /api/hoteis/:id` e `GET /api/passagens/:id`
+- Reservas (exigem login): `POST /api/reservas`, `GET /api/reservas`, `PATCH /api/reservas/:id/cancelar`
+- O total é calculado no servidor. O pagamento é simulado, nada é cobrado.
+- `POST /api/banners` agora exige o header `x-api-key`.
+
+Depois de atualizar o código, aplique a migration e recarregue os dados de exemplo (o seed **apaga** os dados atuais):
+
+```bash
+cd backend
+npx prisma migrate deploy
+npx prisma generate
+npm run seed
+npm test
+```
