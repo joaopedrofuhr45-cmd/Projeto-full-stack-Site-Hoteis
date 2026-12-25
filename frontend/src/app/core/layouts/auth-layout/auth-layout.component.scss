@@ -2,87 +2,80 @@
   min-height: 100vh;
   display: grid;
   grid-template-columns: minmax(360px, 0.95fr) minmax(360px, 1.05fr);
-  background: radial-gradient(ellipse 80% 70% at 20% 0%, #3a2c12, #050505 70%);
+  background: #0b0b0c;
 }
 
 .brand-panel {
-  color: #f1ede6;
+  color: #f2efe9;
   min-height: 100vh;
-  padding: 42px;
+  padding: 48px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-nav,
-.stats {
+nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 16px;
 }
 
 nav strong {
-  font-family: Fraunces, Georgia, serif;
-  font-size: 1.5rem;
-  color: #e8cd8f;
+  font-size: 1.125rem;
+  font-weight: 600;
 }
 
 nav span,
 .brand-copy p,
 .stats li {
-  color: #a8a29a;
+  color: #a39e95;
 }
 
 .brand-copy {
-  max-width: 620px;
+  max-width: 560px;
 }
 
 h1 {
   margin: 0;
-  font-family: Fraunces, Georgia, serif;
   font-weight: 600;
-  font-size: clamp(2.25rem, 5vw, 4.8rem);
-  line-height: 0.98;
-  letter-spacing: 0;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .brand-copy p:last-child {
-  max-width: 520px;
-  margin: 22px 0 0;
-  font-size: 1.04rem;
-  line-height: 1.7;
+  max-width: 480px;
+  margin: 16px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .stats {
-  justify-content: flex-start;
-  flex-wrap: wrap;
+  max-width: 480px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .stats li {
-  max-width: 190px;
-  padding: 16px 18px;
-  border: 1px solid rgba(201, 164, 92, 0.35);
-  border-radius: 14px;
-  background: #111;
+  padding: 12px 0;
+  border-top: 1px solid #2a2a2e;
 }
 
 .stats strong {
-  display: block;
-  color: #e8cd8f;
-  margin-bottom: 4px;
+  margin-right: 8px;
+  color: #f2efe9;
+  font-weight: 600;
 }
 
 .form-panel {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 30px;
-  background: #080808;
-  border-left: 1px solid rgba(201, 164, 92, 0.2);
+  padding: 32px;
+  background: #131315;
+  border-left: 1px solid #2a2a2e;
 }
 
 @media (max-width: 860px) {
@@ -92,7 +85,7 @@ h1 {
 
   .brand-panel {
     min-height: auto;
-    padding: 28px 22px;
+    padding: 24px;
     gap: 48px;
   }
 
@@ -102,6 +95,7 @@ h1 {
 
   .form-panel {
     min-height: auto;
-    padding: 22px;
+    padding: 24px;
+    border-left: 0;
   }
 }

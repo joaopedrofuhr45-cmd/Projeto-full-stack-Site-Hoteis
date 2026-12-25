@@ -40,19 +40,20 @@ import { AuthService } from '../../auth/auth.service';
   styles: `
     :host { display: flex; flex-direction: column; min-height: 100vh; }
     router-outlet + * { flex: 1; }
-    .topo { position: sticky; top: 0; z-index: 10; background: rgba(5, 5, 5, 0.94); border-bottom: 1px solid var(--linha-ouro); backdrop-filter: blur(8px); }
-    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; min-height: 68px; font-weight: 500; color: #cfc9bd; }
-    .marca { font-family: var(--titulo); font-size: 1.4rem; font-weight: 600; color: var(--ouro-claro); margin-right: auto; }
-    nav a.ativo { color: var(--ouro-claro); }
-    .quem { color: var(--suave); }
-    .btn { min-height: 38px; }
-    .rodape { margin-top: auto; background: var(--fundo-fundo); border-top: 1px solid var(--linha-ouro); color: var(--suave); padding-block: 44px 24px; }
-    .grade-rodape { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px; }
-    .grade-rodape strong { display: block; margin-bottom: 10px; color: var(--ouro-claro); }
-    .grade-rodape strong.marca { font-size: 1.2rem; margin-right: 0; }
-    .grade-rodape a { display: block; margin-bottom: 6px; }
+    .topo { position: sticky; top: 0; z-index: 10; background: var(--fundo); border-bottom: 1px solid var(--linha); }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; min-height: 64px; color: var(--suave); }
+    .marca { font-size: 1.125rem; font-weight: 600; color: var(--texto); margin-right: auto; }
+    nav a:not(.marca):hover { color: var(--texto); }
+    nav a.ativo { color: var(--texto); }
+    .quem { color: var(--mudo); }
+    .btn { min-height: 36px; padding: 0 16px; }
+    .rodape { margin-top: auto; border-top: 1px solid var(--linha); color: var(--suave); padding-block: 48px 24px; }
+    .grade-rodape { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+    .grade-rodape strong { display: block; margin-bottom: 12px; font-weight: 600; color: var(--texto); }
+    .grade-rodape strong.marca { font-size: 1.125rem; margin-right: 0; }
+    .grade-rodape a { display: block; margin-bottom: 8px; }
     .grade-rodape a:hover { color: var(--texto); }
-    .legal { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 0.85rem; }
+    .legal { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 0.8125rem; color: var(--mudo); }
     @media (max-width: 620px) {
       nav { gap: 14px; padding-block: 8px; }
       .marca { width: 100%; }

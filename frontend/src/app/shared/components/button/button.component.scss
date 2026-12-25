@@ -1,28 +1,26 @@
 button {
   width: 100%;
-  min-height: 46px;
+  min-height: 44px;
   border: 0;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #e8cd8f, #c9a45c);
-  color: #14100a;
+  border-radius: 8px;
+  background: #c9a45c;
+  color: #17120a;
   cursor: pointer;
-  font-weight: 700;
-  padding: 0 18px;
-  transition: transform 160ms ease, filter 160ms ease;
+  font-weight: 600;
+  padding: 0 16px;
+  transition: background-color 150ms ease;
 }
 
 button:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+  background: #dcc080;
 }
 
 button.secondary {
   background: transparent;
-  color: #e8cd8f;
-  border: 1px solid rgba(201, 164, 92, 0.35);
+  color: #f2efe9;
+  border: 1px solid #2a2a2e;
 }
 
 button.secondary:hover {
-  background: rgba(201, 164, 92, 0.1);
-  filter: none;
+  background: #1b1b1e;
 }

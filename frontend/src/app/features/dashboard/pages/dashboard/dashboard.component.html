@@ -1,7 +1,7 @@
 <section class="hero">
   <div class="container">
-    <h1>Para onde você quer ir?</h1>
-    <p>Hotéis e passagens pelo Brasil em um só lugar.</p>
+    <h1>Hotéis e passagens para viajar pelo Brasil</h1>
+    <p>Compare hospedagens, veja onde ficam e reserve com o total calculado antes de confirmar.</p>
 
     <div class="busca">
       <label class="campo">
@@ -52,9 +52,6 @@
         <a class="card" [routerLink]="['/hoteis', hotel.id]">
           <div class="card-foto">
             <img [src]="hotel.imagem" [alt]="hotel.nome" loading="lazy" />
-            @if (hotel.destaque) {
-              <span class="etiqueta">Destaque</span>
-            }
           </div>
           <div class="card-corpo">
             <span class="estrelas" [attr.aria-label]="hotel.estrelas + ' estrelas'">{{ '★★★★★'.slice(0, hotel.estrelas) }}</span>
@@ -62,7 +59,6 @@
             <p class="suave">{{ hotel.localizacao }}</p>
             <div class="card-rodape">
               <span><span class="preco">{{ hotel.preco | currency }}</span>&ngsp;<small class="suave">/ noite</small></span>
-              <strong class="acao">Ver hotel →</strong>
             </div>
           </div>
         </a>
@@ -94,7 +90,6 @@
             <p class="suave">{{ voo.companhia }} · {{ voo.dataPartida | date: "d 'de' MMMM" }}</p>
             <div class="card-rodape">
               <span><s class="suave">{{ voo.preco | currency }}</s>&ngsp;<span class="preco">{{ voo.precoComDesconto | currency }}</span></span>
-              <strong class="acao">Ver voo →</strong>
             </div>
           </div>
         </a>
@@ -103,9 +98,9 @@
   }
 
   <h2>Como funciona</h2>
-  <div class="passos">
-    <div class="card"><div class="card-corpo"><h3>Escolha o destino</h3><p class="suave">Compare hotéis e voos e veja onde cada um fica.</p></div></div>
-    <div class="card"><div class="card-corpo"><h3>Planeje e reserve</h3><p class="suave">Defina datas e hóspedes e veja o total antes de confirmar.</p></div></div>
-    <div class="card"><div class="card-corpo"><h3>Acompanhe</h3><p class="suave">Consulte ou cancele em Minhas viagens.</p></div></div>
-  </div>
+  <ol class="passos">
+    <li><h3>Escolha o destino</h3><p class="suave">Compare hotéis e voos e veja onde cada um fica.</p></li>
+    <li><h3>Planeje e reserve</h3><p class="suave">Defina datas e hóspedes e veja o total antes de confirmar.</p></li>
+    <li><h3>Acompanhe</h3><p class="suave">Consulte ou cancele em Minhas viagens.</p></li>
+  </ol>
 </main>
