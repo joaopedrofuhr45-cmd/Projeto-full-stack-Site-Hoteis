@@ -18,6 +18,7 @@
   /* raios: interno = externo - padding */
   --raio: 12px;
   --raio-campo: 8px;
+  --titulo: Fraunces, Georgia, serif;
 }
 
 * { box-sizing: border-box; }
@@ -35,7 +36,8 @@ button, input, select { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 h1, h2, h3 { font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; margin: 0; }
-h2 { font-size: 1.5rem; }
+h1, h2 { font-family: var(--titulo); }
+h2 { font-size: 1.75rem; }
 h3 { font-size: 1.0625rem; }
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--ouro-claro); outline-offset: 2px; }
@@ -74,10 +76,11 @@ p { margin: 0; }
 }
 a.card { display: flex; flex-direction: column; transition: border-color 0.15s; }
 a.card:hover { border-color: var(--mudo); }
+a.card:hover h3 { color: var(--ouro-claro); }
 .card > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--superficie-2); }
 .card-corpo { display: grid; gap: 4px; padding: 16px; flex: 1; }
 .card-rodape { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 8px; }
-.preco { font-size: 1.25rem; font-weight: 600; color: var(--ouro-claro); }
+.preco { font-size: 1.375rem; font-weight: 600; color: var(--ouro-claro); }
 .estrelas { color: var(--ouro); letter-spacing: 1px; font-size: 0.875rem; }
 .selo {
   width: fit-content;
@@ -130,3 +133,6 @@ a.card:hover { border-color: var(--mudo); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+.local { display: flex; align-items: center; gap: 4px; }
+.local svg { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

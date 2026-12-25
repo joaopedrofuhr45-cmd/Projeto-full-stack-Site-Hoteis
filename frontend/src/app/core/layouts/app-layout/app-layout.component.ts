@@ -42,15 +42,15 @@ import { AuthService } from '../../auth/auth.service';
     router-outlet + * { flex: 1; }
     .topo { position: sticky; top: 0; z-index: 10; background: var(--fundo); border-bottom: 1px solid var(--linha); }
     nav { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; min-height: 64px; color: var(--suave); }
-    .marca { font-size: 1.125rem; font-weight: 600; color: var(--texto); margin-right: auto; }
+    .marca { font-family: var(--titulo); font-size: 1.375rem; font-weight: 600; color: var(--texto); margin-right: auto; }
     nav a:not(.marca):hover { color: var(--texto); }
-    nav a.ativo { color: var(--texto); }
+    nav a.ativo { color: var(--texto); text-decoration: underline; text-decoration-color: var(--ouro); text-decoration-thickness: 2px; text-underline-offset: 8px; }
     .quem { color: var(--mudo); }
     .btn { min-height: 36px; padding: 0 16px; }
     .rodape { margin-top: auto; border-top: 1px solid var(--linha); color: var(--suave); padding-block: 48px 24px; }
     .grade-rodape { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
     .grade-rodape strong { display: block; margin-bottom: 12px; font-weight: 600; color: var(--texto); }
-    .grade-rodape strong.marca { font-size: 1.125rem; margin-right: 0; }
+    .grade-rodape strong.marca { font-size: 1.25rem; margin-right: 0; }
     .grade-rodape a { display: block; margin-bottom: 8px; }
     .grade-rodape a:hover { color: var(--texto); }
     .legal { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 0.8125rem; color: var(--mudo); }

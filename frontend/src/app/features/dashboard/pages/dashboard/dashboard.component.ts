@@ -31,6 +31,8 @@ export class DashboardComponent {
     return doDestino.length ? doDestino : this.passagens();
   });
   // Um destino por cidade, com a foto do primeiro hotel dela.
+  readonly destaque = computed(() => this.todos().find((h) => h.destaque) ?? this.todos()[0] ?? null);
+
   readonly destinos = computed(() => {
     const porCidade = new Map<string, string>();
     for (const h of this.todos()) if (h.cidade && !porCidade.has(h.cidade)) porCidade.set(h.cidade, h.imagem);

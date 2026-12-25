@@ -1,7 +1,20 @@
 <section class="hero">
   <div class="container">
+    <div class="hero-topo">
+      <div>
     <h1>Hotéis e passagens para viajar pelo Brasil</h1>
     <p>Compare hospedagens, veja onde ficam e reserve com o total calculado antes de confirmar.</p>
+      </div>
+      @if (destaque(); as d) {
+        <a class="foto-destaque" [routerLink]="['/hoteis', d.id]">
+          <img [src]="d.imagem" [alt]="d.nome" />
+          <span class="legenda">
+            <span><strong>{{ d.nome }}</strong><small class="suave">{{ d.localizacao }}</small></span>
+            <span class="preco">{{ d.preco | currency }}</span>
+          </span>
+        </a>
+      }
+    </div>
 
     <div class="busca">
       <label class="campo">
@@ -56,7 +69,7 @@
           <div class="card-corpo">
             <span class="estrelas" [attr.aria-label]="hotel.estrelas + ' estrelas'">{{ '★★★★★'.slice(0, hotel.estrelas) }}</span>
             <h3>{{ hotel.nome }}</h3>
-            <p class="suave">{{ hotel.localizacao }}</p>
+            <p class="suave local"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>{{ hotel.localizacao }}</p>
             <div class="card-rodape">
               <span><span class="preco">{{ hotel.preco | currency }}</span>&ngsp;<small class="suave">/ noite</small></span>
             </div>
