@@ -33,3 +33,12 @@ export interface HotelFiltro {
   estrelas: number | null;
   ordem: '' | 'preco_asc' | 'preco_desc' | 'estrelas';
 }
+
+export interface Banner {
+  id: number;
+  titulo: string;
+  descricao: string;
+  imagem: string;
+  linkDestino: string;
+  tipo: 'hero' | 'carousel';
+}

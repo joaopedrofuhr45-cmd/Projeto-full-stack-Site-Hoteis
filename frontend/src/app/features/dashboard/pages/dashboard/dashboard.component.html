@@ -48,7 +48,11 @@
 </section>
 
 <main class="container pagina">
-  <h2>Hotéis</h2>
+  @if (banners().length) {
+    <app-banner-carousel appReveal [banners]="banners()" />
+  }
+
+  <h2 id="hoteis" appReveal>Hotéis</h2>
 
   @if (erro()) {
     <p class="erro">Não foi possível carregar os hotéis. Verifique se a API está rodando.</p>
@@ -61,8 +65,8 @@
     </div>
   } @else {
     <div class="grade">
-      @for (hotel of hoteis(); track hotel.id) {
-        <a class="card" [routerLink]="['/hoteis', hotel.id]">
+      @for (hotel of hoteis(); track hotel.id; let i = $index) {
+        <a class="card" [appReveal]="(i % 4) * 80" [routerLink]="['/hoteis', hotel.id]">
           <div class="card-foto">
             <img [src]="hotel.imagem" [alt]="hotel.nome" loading="lazy" />
           </div>
@@ -80,10 +84,10 @@
   }
 
   @if (destinos().length) {
-    <h2>Destinos populares</h2>
+    <h2 appReveal>Destinos populares</h2>
     <div class="destinos">
-      @for (d of destinos(); track d.cidade) {
-        <button type="button" class="destino" (click)="irPara(d.cidade)">
+      @for (d of destinos(); track d.cidade; let i = $index) {
+        <button type="button" class="destino" [appReveal]="i * 80" (click)="irPara(d.cidade)">
           <img [src]="d.imagem" [alt]="d.cidade" loading="lazy" />
           <span>{{ d.cidade }}</span>
         </button>
@@ -92,8 +96,18 @@
   }
 
   @if (voos().length) {
-    <h2>Passagens em promoção</h2>
-    <div class="grade">
+    <div class="titulo-linha" appReveal>
+      <h2>Passagens em promoção</h2>
+      <div class="carrossel-botoes">
+        <button type="button" aria-label="Voos anteriores" (click)="trilho.scrollBy({ left: -trilho.clientWidth * 0.8, behavior: 'smooth' })">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <button type="button" aria-label="Próximos voos" (click)="trilho.scrollBy({ left: trilho.clientWidth * 0.8, behavior: 'smooth' })">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+      </div>
+    </div>
+    <div class="carrossel-trilho" #trilho tabindex="0" role="region" aria-label="Passagens em promoção">
       @for (voo of voos(); track voo.id) {
         <a class="card" [routerLink]="['/passagens', voo.id]">
           <img [src]="voo.imagem" [alt]="voo.destino" loading="lazy" />
@@ -110,10 +124,10 @@
     </div>
   }
 
-  <h2>Como funciona</h2>
+  <h2 appReveal>Como funciona</h2>
   <ol class="passos">
-    <li><h3>Escolha o destino</h3><p class="suave">Compare hotéis e voos e veja onde cada um fica.</p></li>
-    <li><h3>Planeje e reserve</h3><p class="suave">Defina datas e hóspedes e veja o total antes de confirmar.</p></li>
-    <li><h3>Acompanhe</h3><p class="suave">Consulte ou cancele em Minhas viagens.</p></li>
+    <li appReveal><h3>Escolha o destino</h3><p class="suave">Compare hotéis e voos e veja onde cada um fica.</p></li>
+    <li [appReveal]="80"><h3>Planeje e reserve</h3><p class="suave">Defina datas e hóspedes e veja o total antes de confirmar.</p></li>
+    <li [appReveal]="160"><h3>Acompanhe</h3><p class="suave">Consulte ou cancele em Minhas viagens.</p></li>
   </ol>
 </main>

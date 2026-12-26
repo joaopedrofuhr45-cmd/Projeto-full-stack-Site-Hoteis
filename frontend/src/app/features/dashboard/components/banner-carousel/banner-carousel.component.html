@@ -1,0 +1,51 @@
+<section
+  class="banner"
+  aria-roledescription="carrossel"
+  aria-label="Destaques"
+  (mouseenter)="pausado.set(true)"
+  (mouseleave)="pausado.set(false)"
+  (focusin)="pausado.set(true)"
+  (focusout)="pausado.set(false)"
+>
+  <div class="trilho" [style.transform]="deslocamento()">
+    @for (b of banners(); track b.id; let i = $index) {
+      <article
+        class="slide"
+        role="group"
+        aria-roledescription="slide"
+        [attr.aria-label]="i + 1 + ' de ' + banners().length"
+        [attr.aria-hidden]="i !== indice()"
+        [attr.inert]="i !== indice() ? '' : null"
+      >
+        <img [src]="b.imagem" alt="" [attr.loading]="i === 0 ? 'eager' : 'lazy'" />
+        <div class="texto">
+          <h2>{{ b.titulo }}</h2>
+          <p>{{ b.descricao }}</p>
+          <button type="button" class="btn" (click)="verHoteis()">Ver hotéis</button>
+        </div>
+      </article>
+    }
+  </div>
+
+  @if (banners().length > 1) {
+    <div class="controles">
+      <button type="button" class="seta" aria-label="Banner anterior" (click)="anterior()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+      <div class="pontos">
+        @for (b of banners(); track b.id; let i = $index) {
+          <button
+            type="button"
+            class="ponto"
+            [attr.aria-label]="'Ir para o banner ' + (i + 1)"
+            [attr.aria-current]="i === indice()"
+            (click)="ir(i)"
+          ></button>
+        }
+      </div>
+      <button type="button" class="seta" aria-label="Próximo banner" (click)="proximo()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </button>
+    </div>
+  }
+</section>

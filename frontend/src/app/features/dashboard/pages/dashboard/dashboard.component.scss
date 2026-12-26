@@ -66,3 +66,6 @@ main h2:first-child { margin-top: 0; }
   .busca { grid-template-columns: 1fr 1fr; }
   .busca .campo:first-child { grid-column: 1 / -1; }
 }
+
+main .titulo-linha { margin: 48px 0 24px; }
+main .titulo-linha h2 { margin: 0; }

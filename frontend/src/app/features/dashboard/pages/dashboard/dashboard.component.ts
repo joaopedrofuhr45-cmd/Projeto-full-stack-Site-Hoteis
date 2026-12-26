@@ -6,12 +6,14 @@ import { RouterLink } from '@angular/router';
 import { catchError, debounceTime, of, switchMap, tap } from 'rxjs';
 import { Hotel, HotelFiltro, Passagem } from '../../../catalogo/models/catalogo.models';
 import { TravelCatalogService } from '../../../catalogo/services/travel-catalog.service';
+import { RevealDirective } from '../../../../shared/directives/reveal.directive';
+import { BannerCarouselComponent } from '../../components/banner-carousel/banner-carousel.component';
 
 const SEM_FILTRO: HotelFiltro = { busca: '', precoMax: null, estrelas: null, ordem: '' };
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CurrencyPipe, DatePipe, FormsModule, RouterLink],
+  imports: [BannerCarouselComponent, CurrencyPipe, DatePipe, FormsModule, RevealDirective, RouterLink],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
@@ -21,6 +23,7 @@ export class DashboardComponent {
   private readonly todos = toSignal(this.catalogo.hoteis().pipe(catchError(() => of([]))), {
     initialValue: [] as Hotel[],
   });
+  readonly banners = toSignal(this.catalogo.banners(), { initialValue: [] });
   readonly filtro = signal<HotelFiltro>(SEM_FILTRO);
   readonly hoteis = signal<Hotel[]>([]);
   readonly passagens = signal<Passagem[]>([]);

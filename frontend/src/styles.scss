@@ -136,3 +136,36 @@ a.card:hover h3 { color: var(--ouro-claro); }
 
 .local { display: flex; align-items: center; gap: 4px; }
 .local svg { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Entrada ao rolar: só opacidade e um deslocamento curto, uma vez por elemento. */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.reveal.reveal-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Trilho horizontal com encaixe (passagens) */
+.carrossel { position: relative; }
+.carrossel-trilho {
+  display: grid;
+  grid-auto-flow: column;
+  /* ~3,25 cards visíveis: o card cortado mostra que dá para rolar */
+  grid-auto-columns: max(260px, calc((100% - 48px) / 3.25));
+  gap: 24px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.carrossel-trilho::-webkit-scrollbar { display: none; }
+.carrossel-trilho > * { scroll-snap-align: start; }
+.carrossel-botoes { display: flex; gap: 8px; }
+.carrossel-botoes button {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--linha); border-radius: var(--raio-campo);
+  background: var(--superficie); color: var(--texto); cursor: pointer;
+}
+.carrossel-botoes button:hover { background: var(--superficie-2); }
+.carrossel-botoes svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.titulo-linha { display: flex; justify-content: space-between; align-items: center; margin: 48px 0 24px; }
+.titulo-linha h2 { margin: 0; }

@@ -1,0 +1,107 @@
+.banner {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 48px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+.trilho {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-height: 340px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* escurece só o lado do texto, para ele ficar legível sobre qualquer foto */
+.slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11, 11, 12, 0.88) 0%, rgba(11, 11, 12, 0.55) 55%, transparent 100%);
+}
+
+.texto {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 520px;
+  padding: 48px 48px 72px;
+}
+
+.texto h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+.texto p { margin: 0 0 8px; color: var(--suave); }
+
+.controles {
+  position: absolute;
+  right: 24px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pontos { display: flex; gap: 8px; }
+
+.ponto {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.ponto::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mudo);
+  transition: width 0.2s, background-color 0.2s;
+}
+.ponto[aria-current='true']::before { width: 24px; border-radius: 4px; background: var(--ouro); }
+
+.seta {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-campo);
+  background: rgba(11, 11, 12, 0.7);
+  color: var(--texto);
+  cursor: pointer;
+}
+.seta:hover { background: var(--superficie-2); }
+.seta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 640px) {
+  .slide { min-height: 380px; }
+  .texto { padding: 24px 24px 80px; }
+  .controles { right: 16px; left: 16px; justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trilho { transition: none; }
+}
