@@ -3,8 +3,8 @@ button {
   min-height: 44px;
   border: 0;
   border-radius: 8px;
-  background: #c9a45c;
-  color: #17120a;
+  background: var(--ouro);
+  color: var(--sobre-ouro);
   cursor: pointer;
   font-weight: 600;
   padding: 0 16px;
@@ -12,15 +12,15 @@ button {
 }
 
 button:hover {
-  background: #dcc080;
+  background: var(--ouro-claro);
 }
 
 button.secondary {
   background: transparent;
-  color: #f2efe9;
-  border: 1px solid #2a2a2e;
+  color: var(--texto);
+  border: 1px solid var(--linha);
 }
 
 button.secondary:hover {
-  background: #1b1b1e;
+  background: var(--superficie-2);
 }

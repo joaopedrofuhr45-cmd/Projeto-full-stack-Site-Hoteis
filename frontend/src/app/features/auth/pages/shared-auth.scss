@@ -2,13 +2,13 @@
   width: min(100%, 440px);
   padding: 32px;
   border-radius: 12px;
-  background: #131315;
-  border: 1px solid #2a2a2e;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
 }
 
 .section-label {
   margin: 0 0 10px;
-  color: #c9a45c;
+  color: var(--ouro);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -18,12 +18,12 @@ h2 {
     font-weight: 600;
   font-size: 2rem;
   line-height: 1.1;
-  color: #f1ede6;
+  color: var(--texto);
 }
 
 .support {
   margin: 12px 0 28px;
-  color: #8f8a82;
+  color: var(--suave);
   line-height: 1.55;
 }
 
@@ -35,7 +35,7 @@ form {
 label {
   display: grid;
   gap: 8px;
-  color: #a39e95;
+  color: var(--suave);
   font-size: 0.8125rem;
   font-weight: 500;
 }
@@ -43,23 +43,23 @@ label {
 input {
   width: 100%;
   min-height: 44px;
-  border: 1px solid #2a2a2e;
+  border: 1px solid var(--linha);
   border-radius: 8px;
-  color: #f2efe9;
-  background: #1b1b1e;
+  color: var(--texto);
+  background: var(--superficie-2);
   padding: 0 14px;
   outline: 0;
 }
 
 input:focus {
-  border-color: #c9a45c;
-  outline: 2px solid #c9a45c;
+  border-color: var(--ouro);
+  outline: 2px solid var(--ouro);
   outline-offset: 0;
 }
 
 .error {
   margin: 0;
-  color: #ff9b8f;
+  color: var(--erro);
   background: rgba(255, 155, 143, 0.08);
   border: 1px solid rgba(255, 155, 143, 0.4);
   border-radius: 8px;
@@ -70,7 +70,7 @@ input:focus {
 a {
   display: inline-block;
   margin-top: 22px;
-  color: #e8cd8f;
+  color: var(--ouro-claro);
   font-weight: 600;
   text-decoration: none;
 }

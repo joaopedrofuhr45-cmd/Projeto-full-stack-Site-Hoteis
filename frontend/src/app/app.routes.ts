@@ -39,6 +39,12 @@ export const routes: Routes = [
           import('./features/catalogo/pages/passagem-detalhe/passagem-detalhe.component').then(m => m.PassagemDetalheComponent),
       },
       {
+        path: 'pagamento',
+        title: 'Pagamento',
+        loadComponent: () =>
+          import('./features/reservas/pages/pagamento/pagamento.component').then(m => m.PagamentoComponent),
+      },
+      {
         path: 'minhas-viagens',
         title: 'Minhas viagens',
         loadComponent: () =>

@@ -1,33 +1,39 @@
-<section class="hero">
-  <div class="container">
-    <div class="hero-topo">
-      <div>
-    <h1>Hotéis e passagens para viajar pelo Brasil</h1>
-    <p>Compare hospedagens, veja onde ficam e reserve com o total calculado antes de confirmar.</p>
-      </div>
-      @if (destaque(); as d) {
-        <a class="foto-destaque" [routerLink]="['/hoteis', d.id]">
-          <img [src]="d.imagem" [alt]="d.nome" />
-          <span class="legenda">
-            <span><strong>{{ d.nome }}</strong><small class="suave">{{ d.localizacao }}</small></span>
-            <span class="preco">{{ d.preco | currency }}</span>
-          </span>
-        </a>
-      }
-    </div>
+<h1 class="sr-only">Hotéis e passagens para viajar pelo Brasil</h1>
+<app-banner-carousel [banners]="slides()" />
 
-    <div class="busca">
-      <label class="campo">
-        Destino ou hotel
-        <input type="search" placeholder="Ex.: Recife" [ngModel]="filtro().busca" (ngModelChange)="filtrar({ busca: $event })" />
-      </label>
+<div class="container">
+  <form class="busca" (ngSubmit)="buscar()">
+    <label class="campo campo-destino">
+      Destino
+      <input type="search" name="busca" placeholder="Ex.: Recife" [ngModel]="filtro().busca" (ngModelChange)="filtrar({ busca: $event })" />
+    </label>
+    <label class="campo">
+      Check-in
+      <input type="date" name="entrada" [min]="hoje" [ngModel]="entrada()" (ngModelChange)="entrada.set($event)" />
+    </label>
+    <label class="campo">
+      Check-out
+      <input type="date" name="saida" [min]="entrada() || hoje" [ngModel]="saida()" (ngModelChange)="saida.set($event)" />
+    </label>
+    <label class="campo">
+      Hóspedes
+      <input type="number" name="hospedes" min="1" max="9" placeholder="2" [ngModel]="hospedes()" (ngModelChange)="hospedes.set($event)" />
+    </label>
+    <button type="submit" class="btn">Buscar</button>
+  </form>
+</div>
+
+<main class="container pagina">
+  <div class="titulo-linha" appReveal>
+    <h2 id="hoteis">Hotéis em destaque</h2>
+    <form class="filtros" (ngSubmit)="buscar()">
       <label class="campo">
         Diária até (R$)
-        <input type="number" min="1" placeholder="Qualquer" [ngModel]="filtro().precoMax" (ngModelChange)="filtrar({ precoMax: $event })" />
+        <input type="number" name="precoMax" min="1" placeholder="Qualquer" [ngModel]="filtro().precoMax" (ngModelChange)="filtrar({ precoMax: $event })" />
       </label>
       <label class="campo">
         Estrelas
-        <select [ngModel]="filtro().estrelas" (ngModelChange)="filtrar({ estrelas: $event })">
+        <select name="estrelas" [ngModel]="filtro().estrelas" (ngModelChange)="filtrar({ estrelas: $event })">
           <option [ngValue]="null">Todas</option>
           <option [ngValue]="3">3 ou mais</option>
           <option [ngValue]="4">4 ou mais</option>
@@ -36,23 +42,15 @@
       </label>
       <label class="campo">
         Ordenar
-        <select [ngModel]="filtro().ordem" (ngModelChange)="filtrar({ ordem: $event })">
+        <select name="ordem" [ngModel]="filtro().ordem" (ngModelChange)="filtrar({ ordem: $event })">
           <option value="">Destaques</option>
           <option value="preco_asc">Menor preço</option>
           <option value="preco_desc">Maior preço</option>
           <option value="estrelas">Mais estrelas</option>
         </select>
       </label>
-    </div>
+    </form>
   </div>
-</section>
-
-<main class="container pagina">
-  @if (banners().length) {
-    <app-banner-carousel appReveal [banners]="banners()" />
-  }
-
-  <h2 id="hoteis" appReveal>Hotéis</h2>
 
   @if (erro()) {
     <p class="erro">Não foi possível carregar os hotéis. Verifique se a API está rodando.</p>
@@ -66,7 +64,7 @@
   } @else {
     <div class="grade">
       @for (hotel of hoteis(); track hotel.id; let i = $index) {
-        <a class="card" [appReveal]="(i % 4) * 80" [routerLink]="['/hoteis', hotel.id]">
+        <a class="card" [appReveal]="(i % 4) * 90" [routerLink]="['/hoteis', hotel.id]" [queryParams]="viagem()">
           <div class="card-foto">
             <img [src]="hotel.imagem" [alt]="hotel.nome" loading="lazy" />
           </div>
@@ -87,7 +85,7 @@
     <h2 appReveal>Destinos populares</h2>
     <div class="destinos">
       @for (d of destinos(); track d.cidade; let i = $index) {
-        <button type="button" class="destino" [appReveal]="i * 80" (click)="irPara(d.cidade)">
+        <button type="button" class="destino" revealFrom="zoom" [appReveal]="i * 90" (click)="irPara(d.cidade)">
           <img [src]="d.imagem" [alt]="d.cidade" loading="lazy" />
           <span>{{ d.cidade }}</span>
         </button>
@@ -108,8 +106,8 @@
       </div>
     </div>
     <div class="carrossel-trilho" #trilho tabindex="0" role="region" aria-label="Passagens em promoção">
-      @for (voo of voos(); track voo.id) {
-        <a class="card" [routerLink]="['/passagens', voo.id]">
+      @for (voo of voos(); track voo.id; let i = $index) {
+        <a class="card" [appReveal]="i * 90" revealFrom="direita" [routerLink]="['/passagens', voo.id]">
           <img [src]="voo.imagem" [alt]="voo.destino" loading="lazy" />
           <div class="card-corpo">
             <span class="selo">-{{ voo.desconto }}%</span>

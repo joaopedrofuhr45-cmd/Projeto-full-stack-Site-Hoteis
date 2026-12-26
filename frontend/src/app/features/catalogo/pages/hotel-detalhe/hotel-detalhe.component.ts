@@ -1,12 +1,12 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
 import { catchError, of, switchMap } from 'rxjs';
-import { ReservaService } from '../../../reservas/services/reserva.service';
+import { IconeComodidadeComponent } from '../../../../shared/components/icone-comodidade/icone-comodidade.component';
+import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 import { TravelCatalogService } from '../../services/travel-catalog.service';
 
 const UM_DIA_MS = 24 * 60 * 60 * 1000;
@@ -18,13 +18,13 @@ function dataLocal(dias: number): string {
 
 @Component({
   selector: 'app-hotel-detalhe',
-  imports: [CurrencyPipe, DatePipe, FormsModule, RouterLink],
+  imports: [CurrencyPipe, DatePipe, FormsModule, IconeComodidadeComponent, RevealDirective, RouterLink],
   templateUrl: './hotel-detalhe.component.html',
   styleUrl: './hotel-detalhe.component.scss',
 })
 export class HotelDetalheComponent {
   private readonly catalogo = inject(TravelCatalogService);
-  private readonly reservas = inject(ReservaService);
+  private readonly router = inject(Router);
   private readonly sanitizer = inject(DomSanitizer);
 
   readonly id = input.required<string>();
@@ -40,10 +40,14 @@ export class HotelDetalheComponent {
   readonly voos = computed(() => this.passagens().filter(p => p.destino === this.hotel()?.cidade));
 
   readonly hoje = dataLocal(0);
-  readonly checkIn = signal(dataLocal(7));
-  readonly checkOut = signal(dataLocal(10));
-  readonly viajantes = signal(2);
-  readonly quartos = signal(1);
+  // Vindos da busca da home (?entrada=&saida=&hospedes=); sem eles, um padrão razoável.
+  readonly entrada = input<string>();
+  readonly saida = input<string>();
+  readonly hospedes = input<string>();
+  readonly checkIn = linkedSignal(() => this.entrada() || dataLocal(7));
+  readonly checkOut = linkedSignal(() => this.saida() || dataLocal(10));
+  readonly viajantes = linkedSignal(() => Number(this.hospedes()) || 2);
+  readonly quartos = linkedSignal(() => 1);
 
   readonly noites = computed(() => {
     const dias = (Date.parse(this.checkOut()) - Date.parse(this.checkIn())) / UM_DIA_MS;
@@ -51,10 +55,6 @@ export class HotelDetalheComponent {
   });
   // Só uma prévia: o valor cobrado é recalculado pela API.
   readonly total = computed(() => (this.hotel()?.preco ?? 0) * this.noites() * this.quartos());
-
-  readonly enviando = signal(false);
-  readonly confirmado = signal(false);
-  readonly erro = signal('');
 
   // Só números entram na URL, por isso é seguro liberar o iframe.
   readonly mapa = computed(() => {
@@ -66,35 +66,19 @@ export class HotelDetalheComponent {
     );
   });
 
+  // O pagamento é uma etapa própria: aqui só levamos o que foi escolhido.
   reservar(): void {
     const hotel = this.hotel();
-    if (!hotel || this.enviando()) return;
-    this.enviando.set(true);
-    this.erro.set('');
-
-    this.reservas
-      .criar({
+    if (!hotel || !this.noites()) return;
+    this.router.navigate(['/pagamento'], {
+      queryParams: {
         tipo: 'hotel',
-        hotelId: hotel.id,
+        id: hotel.id,
         checkIn: this.checkIn(),
         checkOut: this.checkOut(),
         quartos: this.quartos(),
         viajantes: this.viajantes(),
-      })
-      .subscribe({
-        next: () => {
-          this.enviando.set(false);
-          this.confirmado.set(true);
-        },
-        error: (e: HttpErrorResponse) => {
-          this.enviando.set(false);
-          this.erro.set(e.error?.message ?? 'Não foi possível reservar. Tente de novo.');
-        },
-      });
-  }
-
-  alterar(): void {
-    this.confirmado.set(false);
-    this.erro.set('');
+      },
+    });
   }
 }

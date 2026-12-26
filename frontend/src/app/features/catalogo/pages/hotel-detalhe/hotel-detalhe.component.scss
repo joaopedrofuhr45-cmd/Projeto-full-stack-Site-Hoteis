@@ -2,3 +2,10 @@ h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
 h2 { margin-bottom: 8px; }
 iframe { width: 100%; height: 300px; margin-top: 12px; border: 1px solid var(--linha); border-radius: var(--raio); }
 .voo { flex-direction: row !important; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 16px; margin-top: 12px; }
+
+.comodidades { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 16px 0 0; padding: 0; list-style: none; }
+.comodidades li { display: flex; align-items: center; gap: 12px; color: var(--suave); }
+.comodidades app-icone-comodidade { color: var(--ouro); }
+.valor { margin: 0; }
+.valor .preco { font-size: 1.75rem; }
+@media (max-width: 480px) { .comodidades { grid-template-columns: 1fr; } }

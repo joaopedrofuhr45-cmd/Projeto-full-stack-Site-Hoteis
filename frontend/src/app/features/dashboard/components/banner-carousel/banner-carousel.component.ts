@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, computed, effect, inject, input, signal } from '@angular/core';
 import { Banner } from '../../../catalogo/models/catalogo.models';
 
 const INTERVALO_MS = 6000;
@@ -14,18 +14,37 @@ export class BannerCarouselComponent {
   readonly pausado = signal(false);
   readonly deslocamento = computed(() => `translateX(-${this.indice() * 100}%)`);
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
+    const reduzido = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
     // Avança sozinho, mas para quando a pessoa está com o mouse/foco no banner
     // ou pediu menos movimento no sistema.
-    const reduzido = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     effect((limpar) => {
       if (reduzido || this.pausado() || this.banners().length < 2) return;
       const id = setInterval(() => this.proximo(), INTERVALO_MS);
       limpar(() => clearInterval(id));
     });
-    this.destroyRef.onDestroy(() => this.pausado.set(true));
+
+    // Paralaxe: a foto desce mais devagar que a página (só enquanto o banner está visível).
+    if (!reduzido) {
+      let quadro = 0;
+      const aoRolar = () => {
+        cancelAnimationFrame(quadro);
+        quadro = requestAnimationFrame(() => {
+          const topo = this.host.getBoundingClientRect().bottom;
+          if (topo < 0) return;
+          this.host.style.setProperty('--py', `${Math.min(window.scrollY * 0.18, 80)}px`);
+        });
+      };
+      window.addEventListener('scroll', aoRolar, { passive: true });
+      this.destroyRef.onDestroy(() => {
+        window.removeEventListener('scroll', aoRolar);
+        cancelAnimationFrame(quadro);
+      });
+    }
   }
 
   proximo(): void {
@@ -38,9 +57,5 @@ export class BannerCarouselComponent {
 
   ir(i: number): void {
     this.indice.set(i);
-  }
-
-  verHoteis(): void {
-    document.getElementById('hoteis')?.scrollIntoView({ behavior: 'smooth' });
   }
 }

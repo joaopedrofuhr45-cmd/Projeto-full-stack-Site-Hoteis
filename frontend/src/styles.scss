@@ -1,28 +1,31 @@
 :root {
   color-scheme: dark;
-  /* neutros */
-  --fundo: #0b0b0c;
-  --superficie: #131315;
-  --superficie-2: #1b1b1e;
-  --linha: #2a2a2e;
+  /* neutros (azul-marinho bem escuro) */
+  --fundo: #09111f;
+  --superficie: #101b2e;
+  --superficie-2: #17253d;
+  --linha: #243452;
   /* texto em 3 níveis */
-  --texto: #f2efe9;
-  --suave: #a39e95;
-  --mudo: #85817a;
-  /* destaque único: só botão principal, preço e estrelas */
-  --ouro: #c9a45c;
-  --ouro-claro: #dcc080;
-  --sobre-ouro: #17120a;
+  --texto: #eef1f8;
+  --suave: #a6b0c5;
+  --mudo: #8390ab;
+  /* destaque único: botão principal, preço e estrelas */
+  --ouro: #e8b04b;
+  --ouro-claro: #f3cd84;
+  --sobre-ouro: #1a1204;
   --erro: #ff9b8f;
   --sucesso: #8fd9a8;
   /* raios: interno = externo - padding */
   --raio: 12px;
   --raio-campo: 8px;
   --titulo: Fraunces, Georgia, serif;
+  --suave-saida: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 * { box-sizing: border-box; }
 html, body { min-height: 100%; margin: 0; }
+/* itens que entram pelo lado começam fora da tela; clip não cria rolagem e não quebra o sticky */
+body { overflow-x: clip; }
 
 body {
   font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -137,11 +140,34 @@ a.card:hover h3 { color: var(--ouro-claro); }
 .local { display: flex; align-items: center; gap: 4px; }
 .local svg { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Entrada ao rolar: só opacidade e um deslocamento curto, uma vez por elemento. */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
-.reveal.reveal-in { opacity: 1; transform: none; }
+/* Entrada ao rolar: cada item entra uma vez, vindo de uma direção, com a foto desfazendo o zoom.
+   `.reveal.reveal` pesa mais que `a.card`, que também define transition. */
+.reveal.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.8s var(--suave-saida),
+    transform 0.8s var(--suave-saida),
+    border-color 0.15s;
+}
+.reveal.reveal-esquerda { transform: translate3d(-40px, 0, 0); }
+.reveal.reveal-direita { transform: translate3d(40px, 0, 0); }
+.reveal.reveal-zoom { transform: scale(0.94); }
+.reveal.reveal.reveal-in { opacity: 1; transform: none; }
+/* em telas estreitas, entrar pelo lado vazaria da tela: vira entrada de baixo */
+@media (max-width: 860px) {
+  .reveal.reveal.reveal-esquerda, .reveal.reveal.reveal-direita { transform: translate3d(0, 28px, 0); }
+  .reveal.reveal.reveal-esquerda.reveal-in, .reveal.reveal.reveal-direita.reveal-in { transform: none; }
+}
+
+.reveal .card-foto img, .reveal > img, .reveal.capa {
+  transition: transform 1.3s var(--suave-saida);
+}
+.reveal:not(.reveal-in) .card-foto img, .reveal:not(.reveal-in) > img { transform: scale(1.12); }
+
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal.reveal, .reveal.reveal.reveal-in { opacity: 1; transform: none; transition: none; }
+  .reveal:not(.reveal-in) .card-foto img, .reveal:not(.reveal-in) > img { transform: none; }
 }
 
 /* Trilho horizontal com encaixe (passagens) */
@@ -169,3 +195,5 @@ a.card:hover h3 { color: var(--ouro-claro); }
 .carrossel-botoes svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .titulo-linha { display: flex; justify-content: space-between; align-items: center; margin: 48px 0 24px; }
 .titulo-linha h2 { margin: 0; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

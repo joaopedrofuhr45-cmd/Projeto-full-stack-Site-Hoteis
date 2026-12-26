@@ -1,12 +1,17 @@
 .auth-shell {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: minmax(360px, 0.95fr) minmax(360px, 1.05fr);
-  background: #0b0b0c;
+  grid-template-columns: minmax(360px, 1.15fr) minmax(360px, 0.85fr);
+  background: var(--fundo);
 }
 
 .brand-panel {
-  color: #f2efe9;
+  /* a camada escura só garante a leitura do texto sobre a foto */
+  background:
+    linear-gradient(180deg, rgba(9, 17, 31, 0.5) 0%, rgba(9, 17, 31, 0.92) 100%),
+    url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=80') center / cover,
+    var(--superficie);
+  color: var(--texto);
   min-height: 100vh;
   padding: 48px;
   display: flex;
@@ -22,15 +27,19 @@ nav {
 }
 
 nav strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: Fraunces, Georgia, serif;
   font-size: 1.375rem;
   font-weight: 600;
 }
 
-nav span,
+.logo { width: 24px; height: 24px; fill: none; stroke: var(--ouro); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
 .brand-copy p,
 .stats li {
-  color: #a39e95;
+  color: var(--suave);
 }
 
 .brand-copy {
@@ -62,12 +71,12 @@ h1 {
 
 .stats li {
   padding: 12px 0;
-  border-top: 1px solid #2a2a2e;
+  border-top: 1px solid var(--linha);
 }
 
 .stats strong {
   margin-right: 8px;
-  color: #f2efe9;
+  color: var(--texto);
   font-weight: 600;
 }
 
@@ -76,8 +85,8 @@ h1 {
   display: grid;
   place-items: center;
   padding: 32px;
-  background: #131315;
-  border-left: 1px solid #2a2a2e;
+  background: var(--superficie);
+  border-left: 1px solid var(--linha);
 }
 
 @media (max-width: 860px) {

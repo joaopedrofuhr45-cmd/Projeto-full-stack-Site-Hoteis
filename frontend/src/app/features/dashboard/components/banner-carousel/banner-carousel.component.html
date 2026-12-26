@@ -11,6 +11,7 @@
     @for (b of banners(); track b.id; let i = $index) {
       <article
         class="slide"
+        [class.ativo]="i === indice()"
         role="group"
         aria-roledescription="slide"
         [attr.aria-label]="i + 1 + ' de ' + banners().length"
@@ -21,7 +22,6 @@
         <div class="texto">
           <h2>{{ b.titulo }}</h2>
           <p>{{ b.descricao }}</p>
-          <button type="button" class="btn" (click)="verHoteis()">Ver hotéis</button>
         </div>
       </article>
     }

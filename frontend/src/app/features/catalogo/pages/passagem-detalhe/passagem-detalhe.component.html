@@ -4,21 +4,21 @@
   @if (voo(); as v) {
     <div class="detalhe">
       <div class="detalhe-conteudo">
-        <img class="capa" [src]="v.imagem" [alt]="v.destino" />
-        <div>
+        <img class="capa" appReveal revealFrom="zoom" [src]="v.imagem" [alt]="v.destino" />
+        <div appReveal>
           <span class="selo">-{{ v.desconto }}%</span>
           <h1>{{ v.origem }} → {{ v.destino }}</h1>
           <p class="suave">{{ v.companhia }} · {{ v.dataPartida | date: "EEEE, d 'de' MMMM" }}</p>
         </div>
 
-        <ul class="chips">
+        <ul class="chips" appReveal>
           <li>Saída {{ v.dataPartida | date: 'HH:mm' }}</li>
           <li>Chegada {{ chegada(v.dataPartida, v.duracaoMinutos) | date: 'HH:mm' }}</li>
           <li>Duração {{ (v.duracaoMinutos - (v.duracaoMinutos % 60)) / 60 }}h {{ v.duracaoMinutos % 60 }}min</li>
         </ul>
 
         @if (hoteis().length) {
-          <section>
+          <section appReveal>
             <h2>Onde ficar em {{ v.destino }}</h2>
             <div class="grade">
               @for (h of hoteis(); track h.id) {
@@ -35,27 +35,19 @@
         }
       </div>
 
-      <form class="compra card" (ngSubmit)="comprar()">
+      <form class="compra card" appReveal revealFrom="direita" (ngSubmit)="comprar()">
         <h2>Comprar passagem</h2>
         <p><s class="suave">{{ v.preco | currency }}</s>&ngsp;<span class="preco">{{ v.precoComDesconto | currency }}</span>&ngsp;<span class="suave">por pessoa</span></p>
 
         <label class="campo">Passageiros
-          <input type="number" name="viajantes" min="1" max="9" [ngModel]="viajantes()" (ngModelChange)="alterar($event)" required />
+          <input type="number" name="viajantes" min="1" max="9" [ngModel]="viajantes()" (ngModelChange)="viajantes.set($event)" required />
         </label>
         <p class="linha total"><span>Total</span><span class="preco">{{ total() | currency }}</span></p>
 
-        @if (erro()) {
-          <p class="erro" role="alert">{{ erro() }}</p>
-        }
-
-        @if (confirmado()) {
-          <p class="sucesso" role="status">Passagem comprada! <a routerLink="/minhas-viagens">Ver minhas viagens</a></p>
-        } @else {
-          <button type="submit" class="btn btn-bloco" [disabled]="!v.disponivel || enviando()">
-            {{ !v.disponivel ? 'Voo encerrado' : enviando() ? 'Processando...' : 'Comprar agora' }}
-          </button>
-        }
-        <small class="suave">Projeto de estudo: pagamento simulado, nada é cobrado.</small>
+        <button type="submit" class="btn btn-bloco" [disabled]="!v.disponivel">
+          {{ v.disponivel ? 'Comprar agora' : 'Voo encerrado' }}
+        </button>
+        <small class="suave">Você confere tudo e escolhe a forma de pagamento na próxima etapa.</small>
       </form>
     </div>
   } @else if (voo() === null) {

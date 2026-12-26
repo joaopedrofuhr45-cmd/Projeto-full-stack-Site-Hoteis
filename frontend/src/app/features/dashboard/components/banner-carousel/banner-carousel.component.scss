@@ -1,31 +1,33 @@
+/* Banner de ponta a ponta; a busca da home entra por cima da borda de baixo. */
 .banner {
   position: relative;
   overflow: hidden;
-  margin-bottom: 48px;
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
   background: var(--superficie);
 }
 
 .trilho {
   display: flex;
-  transition: transform 0.5s ease;
+  transition: transform 0.7s var(--suave-saida);
 }
 
 .slide {
   position: relative;
   flex: 0 0 100%;
-  min-height: 340px;
+  min-height: 520px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
+  overflow: hidden;
 }
 
+/* a foto é mais alta que o slide para a paralaxe não deixar vão */
 .slide img {
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: -8%;
   width: 100%;
-  height: 100%;
+  height: 116%;
   object-fit: cover;
+  transform: translate3d(0, var(--py, 0px), 0);
 }
 
 /* escurece só o lado do texto, para ele ficar legível sobre qualquer foto */
@@ -33,26 +35,37 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(11, 11, 12, 0.88) 0%, rgba(11, 11, 12, 0.55) 55%, transparent 100%);
+  background:
+    linear-gradient(90deg, rgba(9, 17, 31, 0.88) 0%, rgba(9, 17, 31, 0.5) 55%, rgba(9, 17, 31, 0.1) 100%),
+    linear-gradient(0deg, var(--fundo) 0%, transparent 28%);
 }
 
 .texto {
   position: relative;
   z-index: 1;
   display: grid;
-  justify-items: start;
-  gap: 12px;
-  max-width: 520px;
-  padding: 48px 48px 72px;
+  gap: 16px;
+  width: min(100% - 32px, 1140px);
+  margin-inline: auto;
+  padding-block: 64px 120px;
 }
+.texto > * { max-width: 520px; }
+.texto h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+.texto p { margin: 0; color: var(--texto); opacity: 0.85; font-size: 1.0625rem; }
 
-.texto h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
-.texto p { margin: 0 0 8px; color: var(--suave); }
+/* o texto do slide ativo sobe e aparece, um item depois do outro */
+.texto > * {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.6s var(--suave-saida), transform 0.6s var(--suave-saida);
+}
+.slide.ativo .texto > * { opacity: 1; transform: none; }
+.slide.ativo .texto > :nth-child(2) { transition-delay: 0.12s; }
 
 .controles {
   position: absolute;
-  right: 24px;
-  bottom: 16px;
+  right: max(16px, calc((100% - 1140px) / 2));
+  bottom: 88px;
   z-index: 2;
   display: flex;
   align-items: center;
@@ -77,7 +90,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--mudo);
-  transition: width 0.2s, background-color 0.2s;
+  transition: width 0.3s var(--suave-saida), background-color 0.3s;
 }
 .ponto[aria-current='true']::before { width: 24px; border-radius: 4px; background: var(--ouro); }
 
@@ -89,7 +102,7 @@
   padding: 0;
   border: 1px solid var(--linha);
   border-radius: var(--raio-campo);
-  background: rgba(11, 11, 12, 0.7);
+  background: rgba(9, 17, 31, 0.7);
   color: var(--texto);
   cursor: pointer;
 }
@@ -97,11 +110,13 @@
 .seta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 640px) {
-  .slide { min-height: 380px; }
-  .texto { padding: 24px 24px 80px; }
-  .controles { right: 16px; left: 16px; justify-content: space-between; }
+  .slide { min-height: 460px; }
+  .texto { padding-block: 48px 112px; }
+  .controles { left: 16px; right: 16px; justify-content: space-between; bottom: 80px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .trilho { transition: none; }
+  .trilho, .texto > *, .ponto::before { transition: none; }
+  .texto > * { opacity: 1; transform: none; }
+  .slide img { transform: none; }
 }

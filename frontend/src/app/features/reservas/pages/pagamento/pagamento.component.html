@@ -1,0 +1,72 @@
+<main class="container pagina">
+  <h1>Pagamento</h1>
+
+  @if (item(); as i) {
+    <div class="pagamento">
+      <section appReveal>
+        <h2>Forma de pagamento</h2>
+        <div class="metodos" role="radiogroup" aria-label="Forma de pagamento">
+          @for (m of metodos; track m.id) {
+            <label class="metodo" [class.escolhido]="metodo() === m.id">
+              <input type="radio" name="metodo" [value]="m.id" [checked]="metodo() === m.id" (change)="metodo.set(m.id)" />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                @switch (m.id) {
+                  @case ('cartao') { <rect width="20" height="14" x="2" y="5" rx="2" /><path d="M2 10h20" /> }
+                  @case ('pix') { <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> }
+                  @case ('boleto') { <path d="M3 5v14M8 5v14M12 5v14M17 5v14M21 5v14" /> }
+                }
+              </svg>
+              <span><strong>{{ m.nome }}</strong><small class="suave">{{ m.detalhe }}</small></span>
+            </label>
+          }
+        </div>
+        <p class="suave nota">Projeto de estudo: o pagamento é simulado e nada é cobrado.</p>
+      </section>
+
+      <aside class="resumo card" appReveal revealFrom="direita">
+        <h2>Resumo da reserva</h2>
+
+        @if (hotel(); as h) {
+          <div class="item">
+            <img [src]="h.imagem" [alt]="h.nome" />
+            <div>
+              <strong>{{ h.nome }}</strong>
+              <p class="suave">{{ h.localizacao }}</p>
+              <p class="suave">{{ checkIn() | date: 'dd/MM/yyyy' }} a {{ checkOut() | date: 'dd/MM/yyyy' }} ({{ noites() }} noite(s))</p>
+              <p class="suave">{{ pessoas() }} hóspede(s) · {{ nQuartos() }} quarto(s)</p>
+            </div>
+          </div>
+          <p class="linha"><span>{{ h.preco | currency }} × {{ noites() }} noite(s) × {{ nQuartos() }}</span></p>
+        } @else if (voo(); as v) {
+          <div class="item">
+            <img [src]="v.imagem" [alt]="v.destino" />
+            <div>
+              <strong>{{ v.origem }} → {{ v.destino }}</strong>
+              <p class="suave">{{ v.companhia }} · {{ v.dataPartida | date: "d 'de' MMMM, HH:mm" }}</p>
+              <p class="suave">{{ pessoas() }} passageiro(s)</p>
+            </div>
+          </div>
+          <p class="linha"><span>{{ v.precoComDesconto | currency }} × {{ pessoas() }}</span></p>
+        }
+
+        <p class="linha total"><span>Total</span><span class="preco">{{ total() | currency }}</span></p>
+
+        @if (erro()) {
+          <p class="erro" role="alert">{{ erro() }}</p>
+        }
+        @if (!pronto()) {
+          <p class="erro">Os dados da reserva estão incompletos. Volte e escolha de novo.</p>
+        }
+
+        <button type="button" class="btn btn-bloco" [disabled]="!pronto() || enviando()" (click)="concluir()">
+          {{ enviando() ? 'Processando...' : 'Concluir pagamento' }}
+        </button>
+        <a class="voltar" [routerLink]="hotel() ? ['/hoteis', hotel()!.id] : voo() ? ['/passagens', voo()!.id] : ['/dashboard']">Alterar reserva</a>
+      </aside>
+    </div>
+  } @else if (item() === null) {
+    <p class="aviso">Reserva não encontrada. <a routerLink="/dashboard">Voltar para explorar</a></p>
+  } @else {
+    <p class="aviso">Carregando...</p>
+  }
+</main>

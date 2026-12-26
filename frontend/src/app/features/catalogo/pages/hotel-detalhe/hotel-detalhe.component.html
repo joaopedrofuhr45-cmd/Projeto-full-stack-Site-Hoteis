@@ -4,21 +4,25 @@
   @if (hotel(); as h) {
     <div class="detalhe">
       <div class="detalhe-conteudo">
-        <img class="capa" [src]="h.imagem" [alt]="h.nome" />
-        <div>
+        <img class="capa" appReveal revealFrom="zoom" [src]="h.imagem" [alt]="h.nome" />
+        <div appReveal>
           <span class="estrelas" [attr.aria-label]="h.estrelas + ' estrelas'">{{ '★★★★★'.slice(0, h.estrelas) }}</span>
           <h1>{{ h.nome }}</h1>
-          <p class="suave">{{ h.localizacao }}</p>
+          <p class="suave local"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>{{ h.localizacao }}</p>
         </div>
-        <p>{{ h.descricao }}</p>
-        <ul class="chips">
-          @for (item of h.comodidades; track item) {
-            <li>{{ item }}</li>
-          }
-        </ul>
+        <p appReveal>{{ h.descricao }}</p>
+
+        <section appReveal>
+          <h2>Comodidades</h2>
+          <ul class="comodidades">
+            @for (item of h.comodidades; track item) {
+              <li><app-icone-comodidade [nome]="item" />{{ item }}</li>
+            }
+          </ul>
+        </section>
 
         @if (mapa(); as url) {
-          <section>
+          <section appReveal>
             <h2>Onde fica</h2>
             <p class="suave">Localização aproximada em {{ h.localizacao }}.</p>
             <iframe [src]="url" title="Mapa do hotel" loading="lazy"></iframe>
@@ -26,7 +30,7 @@
         }
 
         @if (voos().length) {
-          <section>
+          <section appReveal>
             <h2>Voos para {{ h.cidade }}</h2>
             @for (voo of voos(); track voo.id) {
               <a class="voo card" [routerLink]="['/passagens', voo.id]">
@@ -38,22 +42,22 @@
         }
       </div>
 
-      <form class="compra card" (ngSubmit)="reservar()">
-        <h2>Planejar estadia</h2>
-        <p><span class="preco">{{ h.preco | currency }}</span>&ngsp;<span class="suave">por noite / quarto</span></p>
+      <form class="compra card" appReveal revealFrom="direita" (ngSubmit)="reservar()">
+        <p class="suave">A partir de</p>
+        <p class="valor"><span class="preco">{{ h.preco | currency }}</span>&ngsp;<span class="suave">/ noite por quarto</span></p>
 
         <div class="duas">
           <label class="campo">Check-in
-            <input type="date" name="checkIn" [min]="hoje" [ngModel]="checkIn()" (ngModelChange)="checkIn.set($event); alterar()" required />
+            <input type="date" name="checkIn" [min]="hoje" [ngModel]="checkIn()" (ngModelChange)="checkIn.set($event)" required />
           </label>
           <label class="campo">Check-out
-            <input type="date" name="checkOut" [min]="checkIn()" [ngModel]="checkOut()" (ngModelChange)="checkOut.set($event); alterar()" required />
+            <input type="date" name="checkOut" [min]="checkIn()" [ngModel]="checkOut()" (ngModelChange)="checkOut.set($event)" required />
           </label>
           <label class="campo">Hóspedes
-            <input type="number" name="viajantes" min="1" max="9" [ngModel]="viajantes()" (ngModelChange)="viajantes.set($event); alterar()" required />
+            <input type="number" name="viajantes" min="1" max="9" [ngModel]="viajantes()" (ngModelChange)="viajantes.set($event)" required />
           </label>
           <label class="campo">Quartos
-            <input type="number" name="quartos" min="1" max="5" [ngModel]="quartos()" (ngModelChange)="quartos.set($event); alterar()" required />
+            <input type="number" name="quartos" min="1" max="5" [ngModel]="quartos()" (ngModelChange)="quartos.set($event)" required />
           </label>
         </div>
 
@@ -64,18 +68,8 @@
           <p class="erro">O check-out deve ser depois do check-in.</p>
         }
 
-        @if (erro()) {
-          <p class="erro" role="alert">{{ erro() }}</p>
-        }
-
-        @if (confirmado()) {
-          <p class="sucesso" role="status">Reserva confirmada! <a routerLink="/minhas-viagens">Ver minhas viagens</a></p>
-        } @else {
-          <button type="submit" class="btn btn-bloco" [disabled]="!noites() || enviando()">
-            {{ enviando() ? 'Reservando...' : 'Reservar agora' }}
-          </button>
-        }
-        <small class="suave">Projeto de estudo: pagamento simulado, nada é cobrado.</small>
+        <button type="submit" class="btn btn-bloco" [disabled]="!noites()">Reservar agora</button>
+        <small class="suave">Você confere tudo e escolhe a forma de pagamento na próxima etapa.</small>
       </form>
     </div>
   } @else if (hotel() === null) {

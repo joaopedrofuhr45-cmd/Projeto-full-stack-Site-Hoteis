@@ -4,10 +4,13 @@ import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-i
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { catchError, debounceTime, of, switchMap, tap } from 'rxjs';
-import { Hotel, HotelFiltro, Passagem } from '../../../catalogo/models/catalogo.models';
+import { Banner, Hotel, HotelFiltro, Passagem } from '../../../catalogo/models/catalogo.models';
 import { TravelCatalogService } from '../../../catalogo/services/travel-catalog.service';
 import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 import { BannerCarouselComponent } from '../../components/banner-carousel/banner-carousel.component';
+
+const UM_DIA_MS = 24 * 60 * 60 * 1000;
+const dataLocal = (dias: number) => new Date(Date.now() + dias * UM_DIA_MS).toLocaleDateString('en-CA');
 
 const SEM_FILTRO: HotelFiltro = { busca: '', precoMax: null, estrelas: null, ordem: '' };
 
@@ -23,7 +26,19 @@ export class DashboardComponent {
   private readonly todos = toSignal(this.catalogo.hoteis().pipe(catchError(() => of([]))), {
     initialValue: [] as Hotel[],
   });
-  readonly banners = toSignal(this.catalogo.banners(), { initialValue: [] });
+  private readonly banners = toSignal(this.catalogo.banners(), { initialValue: [] as Banner[] });
+  // Datas e hóspedes da busca: seguem para a página do hotel já preenchidos.
+  readonly hoje = dataLocal(0);
+  readonly entrada = signal('');
+  readonly saida = signal('');
+  readonly hospedes = signal<number | null>(null);
+  readonly viagem = computed(() => {
+    const q: Record<string, string | number> = {};
+    if (this.entrada()) q['entrada'] = this.entrada();
+    if (this.saida()) q['saida'] = this.saida();
+    if (this.hospedes()) q['hospedes'] = this.hospedes()!;
+    return q;
+  });
   readonly filtro = signal<HotelFiltro>(SEM_FILTRO);
   readonly hoteis = signal<Hotel[]>([]);
   readonly passagens = signal<Passagem[]>([]);
@@ -35,6 +50,20 @@ export class DashboardComponent {
   });
   // Um destino por cidade, com a foto do primeiro hotel dela.
   readonly destaque = computed(() => this.todos().find((h) => h.destaque) ?? this.todos()[0] ?? null);
+  // Sem banners cadastrados, o topo usa a foto do hotel em destaque.
+  readonly slides = computed<Banner[]>(() => {
+    if (this.banners().length) return this.banners();
+    const d = this.destaque();
+    if (!d) return [];
+    return [{
+      id: 0,
+      titulo: 'Hotéis e passagens para viajar pelo Brasil',
+      descricao: 'Compare hospedagens, veja onde ficam e reserve com o total calculado antes de confirmar.',
+      imagem: d.imagem,
+      linkDestino: '',
+      tipo: 'hero',
+    }];
+  });
 
   readonly destinos = computed(() => {
     const porCidade = new Map<string, string>();
@@ -70,6 +99,10 @@ export class DashboardComponent {
       .passagens()
       .pipe(catchError(() => of([])))
       .subscribe(passagens => this.passagens.set(passagens));
+  }
+
+  buscar(): void {
+    document.getElementById('hoteis')?.scrollIntoView({ behavior: 'smooth' });
   }
 
   irPara(cidade: string): void {
